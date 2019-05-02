@@ -1,1 +1,1 @@
-This is DLM page
+Distributed Lag Model (DLM) 
