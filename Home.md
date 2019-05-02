@@ -8,3 +8,7 @@ The links below include the basic ideas and simple R guides for both Distributed
 - Run DLNM with R!
 
 ### The Integrated Nested Laplace Approximations (INLA)
+
+
+Source:
+- Gasparrini, A. (2011). Distributed lag linear and non-linear models in R: the package dlnm. Journal of statistical software, 43(8), 1.
