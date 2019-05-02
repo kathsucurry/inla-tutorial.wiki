@@ -4,7 +4,7 @@ The links below include the basic ideas and simple R guides for both Distributed
 
 ### Distributed Lag Non-linear Model (DLNM)
 - [Why not DLM?](https://github.com/katsudon16/dlnm-inla-tutorial/wiki/DLM)
-- How does DLNM work?
+- [How does DLNM work?](https://github.com/katsudon16/dlnm-inla-tutorial/wiki/DLNM)
 - Run DLNM with R!
 
 ### The Integrated Nested Laplace Approximations (INLA)
