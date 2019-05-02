@@ -12,3 +12,4 @@ The links below include the basic ideas and simple R guides for both Distributed
 
 Source:
 - Gasparrini, A. (2011). Distributed lag linear and non-linear models in R: the package dlnm. Journal of statistical software, 43(8), 1.
+- Hill, R. C., Griffiths, W. E., Judge, G. G., & Reiman, M. A. (2001). Undergraduate econometrics (Vol. 4). New York: Wiley.
