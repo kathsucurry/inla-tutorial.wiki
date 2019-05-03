@@ -191,5 +191,9 @@ Expressing the predicted effect of each predictor in DLNM is not as straightforw
 
 ```
 pred.temp <− crosspred(cb.temp, glm.fit, by=2)
-pred.o3 <- crosspred(cb.o3, glm.fit, at=c(0:65, 40.3, 50.3))
+plot(pred.temp, ylab="Temperature", zlab="RR")
 ```
+
+Output:
+
+[[images/figure_dlnm_temp.PNG]]
