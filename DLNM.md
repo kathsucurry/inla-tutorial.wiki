@@ -197,3 +197,10 @@ plot(pred.temp, ylab="Temperature", zlab="RR")
 Output:
 
 [[images/figure_dlnm_temp.PNG]]
+
+There are many ways of visualizing the predicted effect; another method is to show the contour graph:
+```
+plot(pred.temp, "contour", plot.title = title(xlab="Temperature", ylab="Lag", main="Contour Graph"), key.title=title("RR"))
+```
+
+Output:
