@@ -1,6 +1,6 @@
 Welcome to the dlnm-inla-tutorial wiki!
 
-The links below include the basic ideas and simple R guides for both Distributed Lag Non-linear Model (DLNM) and the Integrated Nested Laplace Approximations (INLA). You can also find the code in `src/tutorial` folder. Have fun and happy learning!
+The links below include the basic ideas and simple R guides for both Distributed Lag Non-linear Model (DLNM) and the Integrated Nested Laplace Approximations (INLA). You can also find the code in `src/tutorial` folder (coming soon!). Have fun and happy learning!
 
 ### Distributed Lag Non-linear Model (DLNM)
 - [Why not **DLM**?](https://github.com/katsudon16/dlnm-inla-tutorial/wiki/DLM)
