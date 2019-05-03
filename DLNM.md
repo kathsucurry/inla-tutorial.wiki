@@ -46,7 +46,7 @@ Output:
 # intercept: TRUE 
 ```
 
-If we look at the summary, we can see 2 bases created: basis for var and basis for lag. Before we proceed to the definition of cross-basis, let's start with i) what basis is first, then ii) how each basis is created, and lastly, iii) how cross-basis works.
+If we look at the summary, we can see 2 bases created: basis for var and basis for lag. Before we proceed to the definition of cross-basis, let's start with i) what basis is and how each basis is created, then ii) how cross-basis works.
 
 ### i) Basis
 
@@ -97,4 +97,9 @@ Output:
 Similar to the basis for var, `onebasis` called for lags generates basis variables with dimension `((L + 1) * v_L)` where `L` denotes the maximum lag and `v_L` denotes its df.
 
 Now that the desired non-linearities are already added to both the predictor and the lag, we want to *merge* those bases into one through `crossbasis` function. 
+
+### ii) Cross-basis
+[[images/equation_dlnm.PNG]]
+
+The equation above represents cross-basis (or the main idea of DLNM). `r_{tj}` is retrieved from a `n * v_x * (L + 1)` matrix array derived from the basis variables of `x` (the predictor) and its lag dimension, while `c` is retrieved from the lag basis variables.
 
