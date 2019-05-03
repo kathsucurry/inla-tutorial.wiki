@@ -116,7 +116,7 @@ As we already have one crossbasis variable `cb1.pm`, let's create another one fo
 cb.o3 <- crossbasis(chicagoNMMAPS$o3, lag=10, argvar=list(fun="thr", thr.value=40.3), arglag=list(fun="strata", breaks=c(2,6)))
 ```
 
-Then we can develop a regression model with `glm` (or any other models we want). This is where the dependent variable `y_t` (in our case, the `death` variable) comes into picture!
+Then we can develop a regression model with `glm` (or any other models we want). This is where the dependent variable `y_t` (in our case, the `death` variable) comes into play!
 ```
 glm.fit <- glm(death ~ cb.temp + cb.o3 + dow + ns(time, 7*14),
                family="quasipoisson",
