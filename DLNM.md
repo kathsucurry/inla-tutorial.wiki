@@ -8,7 +8,7 @@ In order to run the R code in this page, install `dlnm` package and run the code
 library("dlnm")
 library("splines")
 ```
-We will use the `chicagoNMMAPS` dataset, a [public dataset](https://www.rdocumentation.org/packages/dlnm/versions/2.3.9/topics/chicagoNMMAPS) provided by R. Note that this tutorial will not explain in details each required/optional parameter of the functions in the package. Please run `?[function_name]` to obtain more details.
+We will use the `chicagoNMMAPS` dataset, a [public dataset](https://www.rdocumentation.org/packages/dlnm/versions/2.3.9/topics/chicagoNMMAPS) provided by R. Note that this tutorial will not explain in details each required/optional parameter of the functions in the package or how to choose the best basis function. Please run `?[function_name]` to retrieve more details.
 
 # Steps in DLNM
 There are 3 main steps in implementing DLNM:
