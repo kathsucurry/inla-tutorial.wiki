@@ -8,7 +8,7 @@ In order to run the R code in this page, install `dlnm` package and run the code
 library("dlnm")
 library("splines")
 ```
-We will use the `chicagoNMMAPS` dataset, a [public dataset](https://www.rdocumentation.org/packages/dlnm/versions/2.3.9/topics/chicagoNMMAPS) provided by R.
+We will use the `chicagoNMMAPS` dataset, a [public dataset](https://www.rdocumentation.org/packages/dlnm/versions/2.3.9/topics/chicagoNMMAPS) provided by R. Note that this tutorial will not explain in details each required/optional parameter of the functions in the package. Please run `?[function_name]` to obtain more details.
 
 # Steps in DLNM
 There are 3 main steps in implementing DLNM:
@@ -19,7 +19,8 @@ There are 3 main steps in implementing DLNM:
 ## Step 1: Cross-basis
 
 ```
-cb1.pm <- crossbasis(chicagoNMMAPS$pm10, lag=15, argvar=list(fun="lin"), arglag=list(fun="poly", degree=5))
+# crossbasis function call example
+cb1.pm <- crossbasis(chicagoNMMAPS$pm10, lag=3, argvar=list(df=5), arglag=list(fun="strata", breaks=1))
 summary(cb1.pm)
 ```
 
@@ -28,16 +29,71 @@ Output:
 # CROSSBASIS FUNCTIONS
 # observations: 5114 
 # range: -3.049835 to 356.1768 
-# lag period: 0 15 
-# total df:  6 
+# lag period: 0 3 
+# total df:  10 
 # 
 # BASIS FOR VAR:
-# fun: lin 
+# fun: ns 
+# knots: 18.87553 26.6083 34.20287 46.09932 
 # intercept: FALSE 
+# Boundary.knots: -3.049835 356.1768 
 # 
 # BASIS FOR LAG:
-# fun: poly 
-# degree: 5 
-# scale: 15 
+# fun: strata 
+# df: 2 
+# breaks: 1 
+# ref: 1 
 # intercept: TRUE 
 ```
+
+If we look at the summary, we can see 2 bases created: basis for var and basis for lag. Before we proceed to the definition of cross-basis, let's start with i) what basis is first, then ii) how each basis is created, and lastly, iii) how cross-basis works.
+
+### i) Basis
+
+A basis function transforms an original variable into a new set of variables, termed *basis variables*. This is where a non-linearity is added into a predictor or lags by passing the desired functions: splines, polynomials, strata, and linear threshold functions. The function `crossbasis` above will automatically call `onebasis` twice to generate the basis variables, one for var (the predictor) and another for lag. Note that the parameters used by the example below follow the parameters passed in the `crossbasis` function example above.
+
+```
+# crossbasis function calls onebasis function twice:
+# 1) for var
+basis.pm <- onebasis(chicagoNMMAPS$pm10, df=5) # the default function is "ns"
+summary(basis.pm)
+dim(basis.pm)
+
+# 2) for lag; if max lag is 3 --> 'x' for lag is c(0, 1, 2, 3)
+basis.lag <- onebasis(c(0, 1, 2, 3), fun="strata", breaks=1)
+summary(basis.lag)
+dim(basis.lag)
+```
+
+Output:
+```
+# BASIS FUNCTION
+# observations: 5114 
+# range: -3.049835 356.1768 
+# df: 5 
+# fun: ns 
+# knots: 18.87553 26.6083 34.20287 46.09932 
+# intercept: FALSE 
+# Boundary.knots: -3.049835 356.1768 
+#
+# [1] 5114 5
+#
+#
+# BASIS FUNCTION
+# observations: 4 
+# range: 0 3 
+# df: 1 
+# fun: strata 
+# df: 1 
+# breaks: 1 
+# ref: 1 
+# intercept: FALSE  
+# 
+# [1] 4 1
+```
+
+
+
+### iia) Basis for var
+
+Transforming 
