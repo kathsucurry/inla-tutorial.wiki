@@ -1,6 +1,6 @@
 # Why not DLM (Distributed Lag Model)?
 
-The consequences of **one event** may result in changes that last in **a period of time**, i.e., the effect is _distributed_ over future time periods. Turning it around, we can say that an outcome `y_t` is affected by values of exposures `x_t`, `x_{t-1}`, `x_{t-T}` where `T` denotes _the maximum lags_.
+The consequences of **one event** may result in changes that last in **a period of time**, i.e., the effect is _distributed_ over future time periods. Turning it around, we can say that an outcome `y_t` is affected by values of exposures `x_t`, `x_{t-1}`, ..., `x_{t-T}` where `T` denotes _the maximum lags_.
 
 [[images/equation_dlm.png]]
 
