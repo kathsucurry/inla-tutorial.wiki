@@ -198,7 +198,7 @@ Output:
 
 [[images/figure_dlnm_temp.PNG]]
 
-There are many ways of visualizing the predicted effect; another method is to show the contour graph:
+There are many ways of visualizing the predicted effect other than the plot above; another method is to show the contour graph:
 ```
 plot(pred.temp, "contour", plot.title = title(xlab="Temperature", ylab="Lag", main="Contour Graph"), key.title=title("RR"))
 ```
