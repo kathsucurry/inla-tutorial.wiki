@@ -204,3 +204,7 @@ plot(pred.temp, "contour", plot.title = title(xlab="Temperature", ylab="Lag", ma
 ```
 
 Output:
+
+[[images/figure_dlnm_contour_temp.PNG]]
+
+Congrats! You have just finished the DLNM tutorial! Now we can proceed to the next topic: [INLA](https://github.com/katsudon16/dlnm-inla-tutorial/wiki/INLA)!
