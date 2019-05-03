@@ -19,7 +19,7 @@ There are 3 main steps in implementing DLNM:
 ## Step 1: Cross-basis
 
 ```
-# crossbasis function call example
+# crossbasis function call example on pm10 field
 cb1.pm <- crossbasis(chicagoNMMAPS$pm10, lag=3, argvar=list(df=5), arglag=list(fun="strata", breaks=1))
 summary(cb1.pm)
 ```
@@ -92,8 +92,9 @@ Output:
 # [1] 4 1
 ```
 
+`onebasis` called for the predictor (var) generates basis variables with dimension `(n * v_x)` where `v_x` denotes the degree of freedom (df). Keep in mind that the df here is **NOT** related to the final regression model nor `y_t`; it only implies the df of the basis variables generated from the **specific** predictor and the non-linear basis function.
 
+Similar to the basis for var, `onebasis` called for lags generates basis variables with dimension `((L + 1) * v_L)` where `L` denotes the maximum lag and `v_L` denotes its df.
 
-### iia) Basis for var
+Now that the desired non-linearities are already added to both the predictor and the lag, we want to *merge* those bases into one through `crossbasis` function. 
 
-Transforming 
