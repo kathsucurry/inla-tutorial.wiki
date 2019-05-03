@@ -111,7 +111,7 @@ The equation above represents cross-basis (or the main idea of DLNM). `r_{tj}` i
 
 This is the step we all are familiar with! We just develop a regression model like we normally do, except that the predictors may include crossbasis variables.
 
-For example, given that we already have one crossbasis variable `cb1.pm`, let's create another one first.
+As we already have one crossbasis variable `cb1.pm`, let's create another one for ozone predictor `o3`.
 ```
 cb.o3 <- crossbasis(chicagoNMMAPS$o3, lag=10, argvar=list(fun="thr", thr.value=40.3), arglag=list(fun="strata", breaks=c(2,6)))
 ```
