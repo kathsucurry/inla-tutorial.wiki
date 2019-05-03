@@ -124,7 +124,7 @@ glm.fit <- glm(death ~ cb.temp + cb.o3 + dow + ns(time, 7*14),
 summary(glm.fit)
 ```
 
-Output:
+Output (some lines are cut):
 ```
 # Call:
 #   glm(formula = death ~ cb.temp + cb.o3 + dow + ns(time, 7 * 14), 
@@ -189,3 +189,7 @@ Output:
 ## Step 3: `crosspred`
 Expressing the predicted effect of each predictor in DLNM is not as straightforward as in DLM due to its complexity. Luckily, `dlnm` package provides `crosspred` function where we can compute the predicted effects of each exposure. 
 
+```
+pred.temp <− crosspred(cb.temp, glm.fit, by=2)
+pred.o3 <- crosspred(cb.o3, glm.fit, at=c(0:65, 40.3, 50.3))
+```
