@@ -112,14 +112,24 @@ Assuming `𝜽 ~ Normal(0, Q^(-1)(𝝍))` where `Q(𝝍)` = the precision matrix
   <img src="/katsudon16/dlnm-inla-tutorial/wiki/images/equation_lgm_3.png" height="80">
 </p>
 
-The components of the latent Gaussian field 𝜽 are supposed to be conditionally independent. Consequently, `Q(𝝍)` would be a sparse precision matrix, which leads to the Gaussian Markov random field (GMRF).
+The components of the latent Gaussian field 𝜽 are supposed to be conditionally independent. Consequently, `Q(𝝍)` would be a sparse precision matrix, a specification known as Gaussian Markov random field (GMRF).
 
 ### 2. A Gaussian Markov random field (GMRF)
 
 The note below clearly explains the concept of GRMF.
 
+<p align="center">
+  <img src="/katsudon16/dlnm-inla-tutorial/wiki/images/note_gmrf.PNG" height="300">
+</p>
 
+The sparse precision matrix enables computational benefits when making inference with GMRFs! 👍 
 
 ### 3. The Laplace approximation
+
+The objectives of the Bayesian inference are the **marginal posterior distributions** for:
+- each element of the parameter vector
+
+
+- each element of the hyperparameter vector
 
 # Let's code with R-INLA!
