@@ -27,13 +27,24 @@ Given two events A and B, a *conditional* event A|B is defined as an event where
 
 ### 2. Bayes theorem
 
-From conditional probability, added by the probability of the intersection between A and B:
+From conditional probability, the probability of event B conditioning on A would be:
+
+[[images/formula_probability_bayes.PNG]]
+
+then added by the probability of the intersection between A and B:
 
 [[images/formula_probability_intersect.PNG]]
 
-then...
+we get:
 
+[[images/formula_probability_bayes_2.PNG]]
 
+We can also rephrase it as:
+- Before running the experiment, we already have some information about B; Pr(B) expresses the level of uncertainty `[PRIOR]`
+- **The result of the experiment** is expressed by Pr(A|B)
+- Then, combining our initial belief on B and the result of the experiment, we obtain the updated probability for B expressed by Pr(B|A) `[POSTERIOR]`
+
+Now, let's say we have a set of *mutually exclusive* and *exhaustive* events `B_1`, `B_2`, ..., `B_K`,
 
 # Key components of INLA
 
