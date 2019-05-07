@@ -1,10 +1,10 @@
 This page will be divided into 4 sections:
-1. [Spatial and spatiotemporal statistics: why Bayesian?](#spatial-and-spatiotemporal-statistics-why-bayesian)
+1. [Spatial and spatiotemporal statistics: why Bayesian and INLA?](#spatial-and-spatiotemporal-statistics-why-bayesian-and-inla)
 2. [A little bit of Bayesian](#a-little-bit-of-bayesian)
 3. [Key components of INLA](#key-components-of-inla)
 4. [Let's code with R-INLA!](#lets-code-with-r-inla)
 
-# Spatial and spatiotemporal statistics: why Bayesian?
+# Spatial and spatiotemporal statistics: why Bayesian and INLA?
 
 Now that the availability of spatial and spatiotemporal data is increasing, we need to take advantage of it to detect significant geographical or temporal patterns, i.e.,
 - Areas close to each other are more likely to share geographical characteristics
@@ -14,11 +14,11 @@ But *why Bayesian*? The notion behind Bayesian approaches is to **base our knowl
 - It takes into account *uncertainty* in the estimates/predictions
 - Its flexibility and capability of dealing with issues e.g., missing data
 
-Bayesian approaches in spatial and spatiotemporal problems began to appear ever since Monte Carlo Markov Chain (MCMC) was developed. However, MCMC is slow due to its computational burden :( and it's worsened by the fact that datasets are getting **BIGGER**... Luckily, a *deterministic* algorithm called the **Integrated Nested Laplace Approximations (INLA)** exists and it provides accurate results in shorter computing time! 
+Bayesian approaches in spatial and spatiotemporal problems began to appear ever since Markov Chain Monte Carlo (MCMC) was developed. However, MCMC is slow due to its computational burden :( and it's worsened by the fact that datasets are getting **BIGGER**... Luckily, a *deterministic* algorithm called the **Integrated Nested Laplace Approximations (INLA)** exists and it provides accurate results in shorter computing time! Its R package is also available as `R-INLA` package 💯 
 
 # A little bit of Bayesian
 
-There are 2 things we are going to briefly go through here:
+There are 3 things we are going to briefly go through here:
 ### 1. Conditional probability
 
 Given two events A and B, a *conditional* event A|B is defined as an event where A occurs **under the condition** that B has already occurred. Then Pr(A|B) measures how likely A will occur *given that* B has already been observed:
@@ -52,8 +52,36 @@ as A ∩ B_i are mutually exclusive events. As a result, we will have
 
 <img src="/katsudon16/dlnm-inla-tutorial/wiki/images/formula_probability_total_2.PNG" height="140">
 
-Note that according to the formula above, the posterior probability `Pr(B_i|A)` would depend on the prior information `Pr(B_i)` as well as on the results of the experiment `Pr(A|B_i)`.
+Note that according to the formula above, the posterior probability `Pr(B_i|A)` would reflect upon the prior information `Pr(B_i)` as well as on the results of the experiment `Pr(A|B_i)`.
+
+### 3. Bayesian inference
+
+*Bayesian inference* is a process used when Bayes theorem is applied in general statistical analyses, where *parameters* are unknown quantities and their prior distribution **needs to be specified**. So the data are a random sample from a study population and the uncertainty originates from the fact that we only observed *that* sample only.
 
 # Key components of INLA
+
+Basically, INLA requires 3 key components to work:
+1. The latent Gaussian model (LGM) framework
+2. A Gaussian Markov random field (GMRF), and
+3. The Laplace approximation
+
+Let's briefly go through them one-by-one 👍 
+
+### 1. The latent Gaussian model (LGM) framework
+
+LGMs include most structured Bayesian models, from regression and dynamic models to spatial models. One way to retrieve the list of models is to run
+```
+library("R-INLA") # assuming the package has already been installed
+inla.list.models()
+```
+
+How to define an LGM within the Bayesian framework?
+
+
+
+
+### 2. A Gaussian Markov random field (GMRF)
+
+### 3. The Laplace approximation
 
 # Let's code with R-INLA!
