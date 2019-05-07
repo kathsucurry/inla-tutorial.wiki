@@ -46,6 +46,8 @@ We can also rephrase it as:
 
 Now, let's say we have a set of *mutually exclusive* and *exhaustive* events `B_1`, `B_2`, ..., `B_K`,
 
+[[images/formula_probability_total.PNG]]
+
 # Key components of INLA
 
 # Let's code with R-INLA!
