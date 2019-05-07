@@ -116,7 +116,9 @@ The components of the latent Gaussian field 𝜽 are supposed to be conditionall
 
 ### 2. A Gaussian Markov random field (GMRF)
 
-The note below   
+The note below clearly explains the concept of GRMF.
+
+
 
 ### 3. The Laplace approximation
 
