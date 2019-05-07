@@ -77,7 +77,15 @@ inla.list.models()
 
 How to define an LGM within the Bayesian framework?
 
+A very general approach is to define a distribution for `y_i` characterized by a parameter `𝜙_i`:
 
+<img src="/katsudon16/dlnm-inla-tutorial/wiki/images/equation_lgm.png" height="200">
+
+Now, if we...
+- collect all latent (non-observable) components of interest for the inference in a set of parameters `𝜽` where `𝜽` = {`𝜷_0`, `𝜷`, `f`},
+- let `𝝍` = {`𝝍_1`, ..., `𝝍_K`} represent the vector of *K* hyperparameters, and
+- assume **conditional independence**,
+then the distribution of the *n* observations is given by the likelihood:
 
 
 ### 2. A Gaussian Markov random field (GMRF)
