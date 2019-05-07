@@ -151,6 +151,6 @@ Some details of INLA are skipped as they are math heavy. We recommend reading "S
 
 # Let's code with R-INLA!
 
-We are finally done with the theory (YEAH!) so now let's go through the code example to implement INLA with R!
+We are finally done with the theory **(YEAH!)** so now let's go through the code example to implement INLA using R!
 
 First, install the package `R-INLA`. The basic idea of running
