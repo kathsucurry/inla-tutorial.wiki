@@ -14,7 +14,7 @@ But *why Bayesian*? The notion behind Bayesian approaches is to **base our knowl
 - It takes into account *uncertainty* in the estimates/predictions
 - Its flexibility and capability of dealing with issues e.g., missing data
 
-Bayesian approaches in spatial and spatiotemporal problems began to appear ever since Markov Chain Monte Carlo (MCMC) was developed. However, MCMC is slow due to its computational burden :( and it's worsened by the fact that datasets are getting **BIGGER**... Luckily, a *deterministic* algorithm called the **Integrated Nested Laplace Approximations (INLA)** exists and it provides accurate results in shorter computing time! Its R package is also available as `R-INLA` package 💯 
+Bayesian approaches in spatial and spatiotemporal problems began to appear ever since Markov Chain Monte Carlo (MCMC) was developed. However, MCMC is slow due to its computational burden :( and it's worsened by the fact that datasets are getting **BIGGER**... Luckily, a *deterministic* algorithm called the **Integrated Nested Laplace Approximations (INLA)** exists and it provides accurate results in shorter computing time! Its R package is also available (`R-INLA` package) 💯 
 
 # A little bit of Bayesian
 
@@ -35,7 +35,7 @@ From conditional probability, the probability of event B conditioning on A would
   <img src="/katsudon16/dlnm-inla-tutorial/wiki/images/formula_probability_bayes.PNG" height="100">
 </p>
 
-then added by the probability of the intersection between A and B:
+then added by the probability of the intersection between A and B
 
 <p align="center">
   <img src="/katsudon16/dlnm-inla-tutorial/wiki/images/formula_probability_intersect.PNG" height="65">
@@ -119,7 +119,7 @@ The components of the latent Gaussian field 𝜽 are supposed to be conditionall
 The note below clearly explains the concept of GRMF.
 
 <p align="center">
-  <img src="/katsudon16/dlnm-inla-tutorial/wiki/images/note_gmrf.PNG" height="280">
+  <img src="/katsudon16/dlnm-inla-tutorial/wiki/images/note_gmrf.PNG" height="auto">
 </p>
 
 The sparse precision matrix enables computational benefits when making inference with GMRFs! 👍 
@@ -147,4 +147,10 @@ Done by running the Gaussian approximation given by the Laplace method. This met
 ii) `p(𝜽_i|𝝍, y)` <br/>
 Done by using the *simplified* Laplace approximation based on the **Taylor's series expansion**.
 
+Some details of INLA are skipped as they are math heavy. We recommend reading "Spatial and Spatio-temporal Bayesian Models with R-INLA" book by Marta Blangiardo and Michela Cameletti if you are interested in learning the math.
+
 # Let's code with R-INLA!
+
+We are finally done with the theory (YEAH!) so now let's go through the code example to implement INLA with R!
+
+First, install the package `R-INLA`. The basic idea of running
