@@ -23,21 +23,29 @@ There are 3 things we are going to briefly go through here:
 
 Given two events A and B, a *conditional* event A|B is defined as an event where A occurs **under the condition** that B has already occurred. Then Pr(A|B) measures how likely A will occur *given that* B has already been observed:
 
-[[images/formula_probability_cond.png]]
+<p align="center">
+  <img src="/katsudon16/dlnm-inla-tutorial/wiki/images/formula_probability_cond.png" height="100">
+</p>
 
 ### 2. Bayes theorem
 
 From conditional probability, the probability of event B conditioning on A would be:
 
-<img src="/katsudon16/dlnm-inla-tutorial/wiki/images/formula_probability_bayes.PNG" height="100">
+<p align="center">
+  <img src="/katsudon16/dlnm-inla-tutorial/wiki/images/formula_probability_bayes.PNG" height="100">
+</p>
 
 then added by the probability of the intersection between A and B:
 
-<img src="/katsudon16/dlnm-inla-tutorial/wiki/images/formula_probability_intersect.PNG" height="65">
+<p align="center">
+  <img src="/katsudon16/dlnm-inla-tutorial/wiki/images/formula_probability_intersect.PNG" height="65">
+</p>
 
 we get:
 
-<img src="/katsudon16/dlnm-inla-tutorial/wiki/images/formula_probability_bayes_2.PNG" height="100">
+<p align="center">
+  <img src="/katsudon16/dlnm-inla-tutorial/wiki/images/formula_probability_bayes_2.PNG" height="100">
+</p>
 
 We can also rephrase it as:
 - Before running the experiment, we already have some information about B; Pr(B) expresses the level of uncertainty `[PRIOR]`
@@ -46,11 +54,15 @@ We can also rephrase it as:
 
 Now, let's say we have a set of *mutually exclusive* and *exhaustive* events `B_1`, `B_2`, ..., `B_K`,
 
-<img src="/katsudon16/dlnm-inla-tutorial/wiki/images/formula_probability_total.PNG" height="200">
+<p align="center">
+  <img src="/katsudon16/dlnm-inla-tutorial/wiki/images/formula_probability_total.PNG" height="200">
+</p>
 
 as A ∩ B_i are mutually exclusive events. As a result, we will have
 
-<img src="/katsudon16/dlnm-inla-tutorial/wiki/images/formula_probability_total_2.PNG" height="140">
+<p align="center">
+  <img src="/katsudon16/dlnm-inla-tutorial/wiki/images/formula_probability_total_2.PNG" height="140">
+</p>
 
 Note that according to the formula above, the posterior probability `Pr(B_i|A)` would reflect upon the prior information `Pr(B_i)` as well as on the results of the experiment `Pr(A|B_i)`.
 
@@ -79,14 +91,28 @@ How to define an LGM within the Bayesian framework?
 
 A very general approach is to define a distribution for `y_i` characterized by a parameter `𝜙_i`:
 
-<img src="/katsudon16/dlnm-inla-tutorial/wiki/images/equation_lgm.png" height="200">
+<p align="center">
+  <img src="/katsudon16/dlnm-inla-tutorial/wiki/images/equation_lgm.png" height="200">
+</p>
 
 Now, if we...
 - collect all latent (non-observable) components of interest for the inference in a set of parameters `𝜽` where `𝜽` = {`𝜷_0`, `𝜷`, `f`},
 - let `𝝍` = {`𝝍_1`, ..., `𝝍_K`} represent the vector of *K* hyperparameters, and
 - assume **conditional independence**,
+
 then the distribution of the *n* observations is given by the likelihood:
 
+<p align="center">
+  <img src="/katsudon16/dlnm-inla-tutorial/wiki/images/equation_lgm_2.png" height="100">
+</p>
+
+Assuming `𝜽 ~ Normal(0, Q^(-1)(𝝍))` where `Q(𝝍)` = the precision matrix, then the density function:
+
+<p align="center">
+  <img src="/katsudon16/dlnm-inla-tutorial/wiki/images/equation_lgm_3.png" height="80">
+</p>
+
+The components of the latent Gaussian field 𝜽 are supposed to be conditionally independent. Consequently, `Q(𝝍)` would be a sparse precision matrix, which leads to the Gaussian Markov random field (GMRF)
 
 ### 2. A Gaussian Markov random field (GMRF)
 
