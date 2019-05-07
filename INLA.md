@@ -129,7 +129,22 @@ The sparse precision matrix enables computational benefits when making inference
 The objectives of the Bayesian inference are the **marginal posterior distributions** for:
 - each element of the parameter vector
 
+<p align="center">
+  <img src="/katsudon16/dlnm-inla-tutorial/wiki/images/equation_laplace_1.PNG" height="80">
+</p>
 
 - each element of the hyperparameter vector
+
+<p align="center">
+  <img src="/katsudon16/dlnm-inla-tutorial/wiki/images/equation_laplace_2.PNG" height="80">
+</p>
+
+So we will need to compute 2 things:
+
+i) `p(𝝍|y)` [Note: the math equation is not shown] <br/>
+Done by running the Gaussian approximation given by the Laplace method. This method result is pretty accurate if Laplace approximations are applied to densities that are **near-Gaussian**, replacing complex dependencies with conditioning.
+
+ii) `p(𝜽_i|𝝍, y)` <br/>
+Done by using the *simplified* Laplace approximation based on the **Taylor's series expansion**.
 
 # Let's code with R-INLA!
