@@ -23,11 +23,15 @@ There are 2 things we are going to briefly go through here:
 
 Given two events A and B, a *conditional* event A|B is defined as an event where A occurs **under the condition** that B has already occurred. Then Pr(A|B) measures how likely A will occur *given that* B has already been observed:
 
-[[images/formula_cond_probability.png]]
+[[images/formula_probability_cond.png]]
 
 ### 2. Bayes theorem
 
 From conditional probability, added by the probability of the intersection between A and B:
+
+[[images/formula_probability_intersect.PNG]]
+
+then...
 
 
 
