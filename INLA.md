@@ -48,11 +48,9 @@ Now, let's say we have a set of *mutually exclusive* and *exhaustive* events `B_
 
 [[images/formula_probability_total.PNG]]
 
-as A ∩ B_i are mutually exclusive events.
+as A ∩ B_i are mutually exclusive events. As a result, we will have
 
-As a result, we will have
-
-
+[[images/formula_probability_total_2.PNG]]
 
 # Key components of INLA
 
