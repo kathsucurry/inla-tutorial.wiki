@@ -1,7 +1,7 @@
 This page will be divided into 4 sections:
 1. [Spatial and spatiotemporal statistics: why Bayesian?](#spatial-and-spatiotemporal-statistics-why-bayesian)
 2. [A little bit of Bayesian](#a-little-bit-of-bayesian)
-3. [What is INLA?](#What-is-inla)
+3. [Key components of INLA](#key-components-of-inla)
 4. [Let's code with R-INLA!](#lets-code-with-r-inla)
 
 # Spatial and spatiotemporal statistics: why Bayesian?
@@ -18,6 +18,13 @@ Bayesian approaches in spatial and spatiotemporal problems began to appear ever 
 
 # A little bit of Bayesian
 
-# Why and what is INLA?
+There are 2 things we are going to briefly go through here:
+### 1. Conditional probability
+
+Given two events A and B, a *conditional* event A|B is defined as an event where A occurs **under the condition** that B has already occurred. Then P(A|B) measures how likely A will occur *given that* B has already been observed.
+
+### 2. Bayes theorem
+
+# Key components of INLA
 
 # Let's code with R-INLA!
