@@ -106,15 +106,17 @@ then the distribution of the *n* observations is given by the likelihood:
   <img src="/katsudon16/dlnm-inla-tutorial/wiki/images/equation_lgm_2.png" height="100">
 </p>
 
-Assuming `𝜽 ~ Normal(0, Q^(-1)(𝝍))` where `Q(𝝍)` = the precision matrix, then the density function:
+Assuming `𝜽 ~ Normal(0, Q^(-1)(𝝍))` where `Q(𝝍)` = the precision matrix, then the density function becomes:
 
 <p align="center">
   <img src="/katsudon16/dlnm-inla-tutorial/wiki/images/equation_lgm_3.png" height="80">
 </p>
 
-The components of the latent Gaussian field 𝜽 are supposed to be conditionally independent. Consequently, `Q(𝝍)` would be a sparse precision matrix, which leads to the Gaussian Markov random field (GMRF)
+The components of the latent Gaussian field 𝜽 are supposed to be conditionally independent. Consequently, `Q(𝝍)` would be a sparse precision matrix, which leads to the Gaussian Markov random field (GMRF).
 
 ### 2. A Gaussian Markov random field (GMRF)
+
+The note below   
 
 ### 3. The Laplace approximation
 
