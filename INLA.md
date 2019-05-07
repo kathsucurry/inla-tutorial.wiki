@@ -119,7 +119,7 @@ The components of the latent Gaussian field 𝜽 are supposed to be conditionall
 The note below clearly explains the concept of GRMF.
 
 <p align="center">
-  <img src="/katsudon16/dlnm-inla-tutorial/wiki/images/note_gmrf.PNG" height="300">
+  <img src="/katsudon16/dlnm-inla-tutorial/wiki/images/note_gmrf.PNG" height="280">
 </p>
 
 The sparse precision matrix enables computational benefits when making inference with GMRFs! 👍 
