@@ -76,6 +76,10 @@ Note that according to the formula above, the posterior probability `Pr(B_i|A)` 
 
 *Bayesian inference* is a process used when Bayes theorem is applied in general statistical analyses, where *parameters* are unknown quantities and their prior distribution **needs to be specified**. So the data are a random sample from a study population and the uncertainty originates from the fact that we only observed *that* sample only.
 
+Instead of looking at the probability as a probability of events (`Pr(.)`), we now see it as **the probability distribution or density function for a random variable** (`P(.)`). So consider a random variable *Y*, its uncertainty is modeled using a probability function or a density function defined by 𝜃, then the **likelihood** function is specified as:
+
+
+
 # Key components of INLA
 
 Basically, INLA requires 3 key components to work:
