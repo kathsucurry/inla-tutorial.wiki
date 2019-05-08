@@ -256,4 +256,4 @@ plot(beta1_posterior, type="l",
 Apart from the example above, `INLA` enables a wide range of distribution models and functionalities, so we highly encourage you to find out more! Some recommended readings include:
 - Spatial and Spatio-temporal Bayesian Models with R-INLA by M. Blangiardo and M. Cameletti <br/>
   This is the main source we used to write the tutorial. Chapter 5 in the book provides a wide variety of INLA examples applying different distributions that are suitable for the given data types.
-- [A Gentle INLA Tutorial](https://www.precision-analytics.ca/blog-1/inla)
+- [A Gentle INLA Tutorial](https://www.precision-analytics.ca/blog-1/inla) by Kathryn Morrison
