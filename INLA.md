@@ -258,4 +258,4 @@ Apart from the example above, `INLA` enables a wide range of distribution models
   This is the main source we used to write the tutorial. Chapter 5 in the book provides a wide variety of INLA examples applying different distributions that are suitable for the given data types.
 - [A Gentle INLA Tutorial](https://www.precision-analytics.ca/blog-1/inla) by Kathryn Morrison
 
-Now, ready for [applying INLA in DLNM](https://github.com/katsudon16/dlnm-inla-tutorial/wiki/Our-Dataset)?
+Now, ready for [applying INLA in DLNM](https://github.com/katsudon16/inla-tutorial/wiki/Our-Dataset)?
