@@ -173,4 +173,6 @@ Some details of INLA are skipped as they are math heavy. We recommend reading "S
 
 We are finally done with the theory **(YEAH!)** so now let's go through the code example to implement INLA using R!
 
-First, install the package `R-INLA`. The basic idea of running
+The way of using `inla` function from `R-INLA` package is similar to using other regression functions like `glm`. Recall the LGM equation we define in the previous section, we can simply specify it as a `formula` below:
+
+ 
