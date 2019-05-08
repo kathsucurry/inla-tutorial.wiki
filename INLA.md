@@ -249,3 +249,6 @@ plot(beta1_posterior, type="l",
      ylab=expression(tilde(p)(paste(beta[1], "|", y))))
 ```
 
+<p align="center">
+  <img src="/katsudon16/dlnm-inla-tutorial/wiki/images/plot_inla_coef.PNG" height="auto">
+</p>
