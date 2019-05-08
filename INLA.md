@@ -2,7 +2,7 @@ This page will be divided into 4 sections:
 1. [Spatial and spatiotemporal statistics: why Bayesian and INLA?](#spatial-and-spatiotemporal-statistics-why-bayesian-and-inla)
 2. [A little bit of Bayesian](#a-little-bit-of-bayesian)
 3. [Key components of INLA](#key-components-of-inla)
-4. [Let's code with R-INLA!](#lets-code-with-r-inla)
+4. [Let's code with INLA!](#lets-code-with-inla)
 
 # Spatial and spatiotemporal statistics: why Bayesian and INLA?
 
@@ -14,7 +14,7 @@ But *why Bayesian*? The notion behind Bayesian approaches is to **base our knowl
 - It takes into account *uncertainty* in the estimates/predictions
 - Its flexibility and capability of dealing with issues e.g., missing data
 
-Bayesian approaches in spatial and spatiotemporal problems began to appear ever since Markov Chain Monte Carlo (MCMC) was developed. However, MCMC is slow due to its computational burden :( and it's worsened by the fact that datasets are getting **BIGGER**... Luckily, a *deterministic* algorithm called the **Integrated Nested Laplace Approximations (INLA)** exists and it provides accurate results in shorter computing time! Its R package is also available (`R-INLA` package) 💯 
+Bayesian approaches in spatial and spatiotemporal problems began to appear ever since Markov Chain Monte Carlo (MCMC) was developed. However, MCMC is slow due to its computational burden :( and it's worsened by the fact that datasets are getting **BIGGER**... Luckily, a *deterministic* algorithm called the **Integrated Nested Laplace Approximations (INLA)** exists and it provides accurate results in shorter computing time! Its R package is also available (`INLA` package) 💯 
 
 # A little bit of Bayesian
 
@@ -103,7 +103,7 @@ Let's briefly go through them one-by-one 👍
 
 LGMs include most structured Bayesian models, from regression and dynamic models to spatial models. One way to retrieve the list of models is to run
 ```
-library("R-INLA") # assuming the package has already been installed
+library("INLA") # assuming the package has already been installed
 inla.list.models()
 ```
 
@@ -169,10 +169,83 @@ Done by using the *simplified* Laplace approximation based on the **Taylor's ser
 
 Some details of INLA are skipped as they are math heavy. We recommend reading "Spatial and Spatio-temporal Bayesian Models with R-INLA" book by Marta Blangiardo and Michela Cameletti if you are interested in learning the math.
 
-# Let's code with R-INLA!
+# Let's code with INLA!
 
 We are finally done with the theory **(YEAH!)** so now let's go through the code example to implement INLA using R!
 
-The way of using `inla` function from `R-INLA` package is similar to using other regression functions like `glm`. Recall the LGM equation we define in the previous section, we can simply specify it as a `formula` below:
+The way of using `inla` function from `INLA` package is similar to using other regression functions like `glm`. Recall the LGM equation we define in the previous section, we can simply specify it as a `formula` below:
 
- 
+<p align="center">
+  <img src="/katsudon16/dlnm-inla-tutorial/wiki/images/code_inla.PNG" height="200">
+</p>
+
+where the model parameter input could be one of the models listed below:
+```
+names(inla.models()$latent)
+
+#  [1] "linear"       "iid"          "mec"          "meb"          "rgeneric"     "rw1"         
+#  [7] "rw2"          "crw2"         "seasonal"     "besag"        "besag2"       "bym"         
+# [13] "bym2"         "besagproper"  "besagproper2" "fgn"          "fgn2"         "ar1"         
+# [19] "ar1c"         "ar"           "ou"           "generic"      "generic0"     "generic1"    
+# [25] "generic2"     "generic3"     "spde"         "spde2"        "spde3"        "iid1d"       
+# [31] "iid2d"        "iid3d"        "iid4d"        "iid5d"        "2diid"        "z"           
+# [37] "rw2d"         "rw2diid"      "slm"          "matern2d"     "copy"         "clinear"     
+# [43] "sigm"         "revsigm"      "log1exp"      "logdist"  
+```
+
+Once we have defined the `formula`, we can then run INLA algorithm as follows:
+```
+inla(formula, family="...", data)
+```
+Running the code below provides possible distribution options for the `family` parameter input:
+```
+names(inla.models()$likelihood)
+```
+
+Now, let's try running a simple example using the `iris` dataset.
+
+```
+# First, define the formula
+formula <- Petal.Length ~ 1 + Petal.Width
+# Then run the INLA algorithm
+output <- inla(formula, family="gaussian", data=iris)
+summary(output)
+```
+
+Output:
+
+```
+# Call:
+#   "inla(formula = formula, family = \"gaussian\", data = iris)"
+# 
+# Time used:
+#   Pre-processing    Running inla Post-processing           Total 
+#           0.2348          0.4168          0.1521          0.8037 
+# 
+# Fixed effects:
+#               mean     sd 0.025quant 0.5quant 0.975quant   mode kld
+# (Intercept) 1.0836 0.0729     0.9402   1.0836     1.2268 1.0836   0
+# Petal.Width 2.2299 0.0514     2.1289   2.2299     2.3308 2.2299   0
+# 
+# The model has no random effects
+# 
+# Model hyperparameters:
+#                                          mean    sd 0.025quant 0.5quant 0.975quant  mode
+# Precision for the Gaussian observations 4.433 0.511      3.488    4.413       5.49 4.373
+# 
+# Expected number of effective parameters(std dev): 2.004(5e-04)
+# Number of equivalent replicates : 74.85 
+# 
+# Marginal log-Likelihood:  -119.59 
+```
+
+Suppose we want to plot the posterior marginal distribution of the `Petal.Width` coefficient `𝛽_1`, we can extract the values through `marginals.fixed` field:
+
+```
+beta1_posterior <- output$marginals.fixed$Petal.Width
+# plot the marginal posterior of beta_1
+plot(beta1_posterior, type="l",
+     xlab=expression(beta[1]),
+     ylab=expression(tilde(p)(paste(beta[1], "|", y))))
+```
+
