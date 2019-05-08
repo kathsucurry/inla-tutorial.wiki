@@ -207,4 +207,4 @@ Output:
 
 [[images/figure_dlnm_contour_temp.PNG]]
 
-Congrats! You have just finished the DLNM tutorial! Now we can proceed to the next topic: [INLA](https://github.com/katsudon16/dlnm-inla-tutorial/wiki/INLA)!
+Congrats! You have just finished the DLNM tutorial! Go back to [Home](https://github.com/katsudon16/inla-tutorial/wiki/Home) to check out the next topics!
