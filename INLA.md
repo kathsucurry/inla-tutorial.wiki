@@ -19,6 +19,12 @@ Bayesian approaches in spatial and spatiotemporal problems began to appear ever 
 # A little bit of Bayesian
 
 There are 3 things we are going to briefly go through here:
+1. Conditional probability
+2. Bayes theorem
+3. Bayesian inference
+
+*Ready, set, go!*
+
 ### 1. Conditional probability
 
 Given two events A and B, a *conditional* event A|B is defined as an event where A occurs **under the condition** that B has already occurred. Then Pr(A|B) measures how likely A will occur *given that* B has already been observed:
@@ -122,7 +128,7 @@ The note below clearly explains the concept of GRMF.
   <img src="/katsudon16/dlnm-inla-tutorial/wiki/images/note_gmrf.PNG" height="auto">
 </p>
 
-The sparse precision matrix enables computational benefits when making inference with GMRFs! 👍 
+This sparse precision matrix enables computational benefits when making inference with GMRFs! 👍 
 
 ### 3. The Laplace approximation
 
