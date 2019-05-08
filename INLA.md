@@ -79,14 +79,16 @@ Note that according to the formula above, the posterior probability `Pr(B_i|A)` 
 Instead of looking at the probability as a probability of events (`Pr(.)`), we now see it as **the probability distribution or density function for a random variable** (`p(.)`). So consider a random variable *Y* where its uncertainty is modeled using a probability function or a density function defined by `𝜃`, then the **likelihood** function is specified as:
 
 <p align="center">
-  <img src="/katsudon16/dlnm-inla-tutorial/wiki/images/formula_probability_likelihood.PNG" height="90">
+  <img src="/katsudon16/dlnm-inla-tutorial/wiki/images/formula_probability_likelihood.PNG" height="60">
 </p>
 
-Note that the parameter `𝜃` is unknown and is modeled through a suitable prior distribution `p(𝜃)`. Finally, solving the inferential problem with Bayes theorem, we get
+Note that the parameter `𝜃` is unknown and is modeled through a suitable prior distribution `p(𝜃)`. Finally, solving the inferential problem with Bayes theorem, we do
 
+<p align="center">
+  <img src="/katsudon16/dlnm-inla-tutorial/wiki/images/formula_probability_bayesian.PNG" height="90">
+</p>
 
-
-
+to obtain the **posterior** distribution `p(𝜃|y)`, which represents the uncertainty about the parameter of interest `𝜃` after **having observed the data**, thus conditioning on `y`. 
 
 # Key components of INLA
 
