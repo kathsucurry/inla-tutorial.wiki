@@ -1,20 +1,29 @@
-- How does DLNM work?
-- How does DLNM allow both non-linear and delayed effects simultaneously?
+# Why not Distributed Lag Model (DLM)?
 
-If you are trying to figure out the answers for the questions above, you're on the right page!
+The consequences of **one event** may result in changes that last in **a period of time**, i.e., the effect is _distributed_ over future time periods. Turning it around, we can say that an outcome `y_t` is affected by values of exposures `x_t`, `x_{t-1}`, ..., `x_{t-T}` where `T` denotes _the maximum lags_.
 
-In order to run the R code in this page, install `dlnm` package and run the code below:
+[[images/equation_dlm.png]]
+
+This model is called **Distributed Lag Model**.
+
+While this model has been implemented in many fields (econometrics, quantifying environmental factors, and so on), it relies on an assumption of a **linear effect** between the exposure and the outcome. That's why, we would need a model that allows **more flexibility** for non-linear effects, and that is where DLNM (Distributed Lag **Non-linear** Model) is useful!
+
+Note that there have been several solutions in relaxing the linear-effect assumption, but in this tutorial, we will only focus on DLNM.
+
+# But... How does DLNM work?
+
+How does DLNM allow both non-linear and delayed effects simultaneously? Before answering the question, let's first install `dlnm` package and run the code below:
+
 ```
 library("dlnm")
 library("splines")
 ```
 We will use the `chicagoNMMAPS` dataset, a [public dataset](https://www.rdocumentation.org/packages/dlnm/versions/2.3.9/topics/chicagoNMMAPS) provided by R. Note that this tutorial will not explain in details each required/optional parameter of the functions in the package or how to choose the best basis function. Please run `?[function_name]` to retrieve more details.
 
-# Steps in DLNM
 There are 3 main steps in implementing DLNM:
-1. For each desired exposure, create a **cross-basis**, a matrix that describes the dependency along the range of the *predictor* and in its *lag dimension* (dlnm's `crossbasis` function)
-2. Run the regression function e.g., `glm` and `inla` using the predictors and resulted basis from step 1
-3. Compute the predicted effect of each exposure (dlnm's `crosspred` function)
+1. For each desired exposure, [create a **cross-basis**](#step-1-crossbasis), a matrix that describes the dependency along the range of the *predictor* and in its *lag dimension* (dlnm's `crossbasis` function)
+2. [Run the regression function](#step-2-run-the-regression-model) e.g., `glm` and `inla` using the predictors and resulted basis from step 1
+3. [Compute the predicted effect of each exposure](#step-3-crosspred) (dlnm's `crosspred` function)
 
 ## Step 1: `crossbasis`
 
