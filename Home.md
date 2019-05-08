@@ -10,15 +10,10 @@ so the tutorial will first include the basic ideas and simple R guides for INLA 
 ### The Integrated Nested Laplace Approximations (INLA)
 - [Never heard of **INLA** before...](https://github.com/katsudon16/inla-tutorial/wiki/INLA)
 
-### Autocorrelation Model
-
-### Hierarchical Model
-
-### Distributed Lag Non-linear Model (DLNM)
-- [Why not **DLM**?](https://github.com/katsudon16/inla-tutorial/wiki/DLM)
+### Frameworks
 - [How does **DLNM** work?](https://github.com/katsudon16/inla-tutorial/wiki/DLNM)
 
-### DLNM + INLA
+### INLA + ...?
 - [Intro to our dataset](https://github.com/katsudon16/inla-tutorial/wiki/Our-Dataset)
 - Run the code!
 
