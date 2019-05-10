@@ -7,7 +7,7 @@ AR **exists** when the *error terms are correlated*; we should always consider t
 - Examine the least squares residuals --> but can be subjective
 - Run a formal hypothesis test
   
-  There are two tests available: the Durbin-Watson test and a Lagrange multiplier test, which we will not cover here.
+  There are two tests available: the Durbin-Watson test and a Lagrange multiplier test, which we will not cover here. This [lecture note](https://mcs.utm.utoronto.ca/~nosedal/sta457/ar1-and-ar2.pdf) by University of Toronto provides a clear explanation on Durbin-Watson test.
 
 # First-Order Autoregressive Model - AR(1)
 
