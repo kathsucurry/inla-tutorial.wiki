@@ -19,6 +19,10 @@ so the tutorial will first include the basic ideas and simple R guides for INLA 
 - Run the code!
 
 The materials and examples covered in this tutorial are taken from:
+### Books/papers
 - Blangiardo, M., & Cameletti, M. (2015). Spatial and spatio-temporal Bayesian models with R-INLA. John Wiley & Sons.
 - Gasparrini, A. (2011). Distributed lag linear and non-linear models in R: the package dlnm. Journal of statistical software, 43(8), 1.
 - Hill, R. C., Griffiths, W. E., Judge, G. G., & Reiman, M. A. (2001). Undergraduate econometrics (Vol. 4). New York: Wiley.
+
+### Lecture ppt/pdf
+- [The Autocorrelation Function and AR(1), AR(2) Models, Al Nosedal, University of Toronto, 29/01/2019](https://mcs.utm.utoronto.ca/~nosedal/sta457/ar1-and-ar2.pdf)
