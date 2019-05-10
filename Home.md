@@ -11,7 +11,7 @@ so the tutorial will first include the basic ideas and simple R guides for INLA 
 - [Never heard of **INLA** before...](https://github.com/katsudon16/inla-tutorial/wiki/INLA)
 
 ### Frameworks
-- [When should we consider **Autocorrelation**?](https://github.com/katsudon16/inla-tutorial/wiki/AR)
+- [What is **Autocorrelation**?](https://github.com/katsudon16/inla-tutorial/wiki/AR)
 - [How does **DLNM** work?](https://github.com/katsudon16/inla-tutorial/wiki/DLNM)
 
 ### INLA + ...?
