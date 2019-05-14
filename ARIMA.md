@@ -11,13 +11,13 @@ From the name itself, we can derive its 3 main components:
 
 **Autocorrelation** exists when the *error terms are correlated* - a possibility we always need to consider when dealing with **time-series data**. If it does exist, the most common framework we use is the AR model where the predictors consist of the response variables *from the previous time period*. The order `p` represents the number of lags.
 
-For instance, AR(1) can be specified by the equation below. We can see that `e_t` depends on its lagged value `e_t-1` and another random component `w_t` that is uncorrelated over time with zero mean and constant variance.
+For instance, AR(1) can be specified by the equation below.
 
-<p align="center">
-  <img src="/katsudon16/inla-tutorial/wiki/images/equation_ar.PNG" height="80">
-</p>
+```
+Y_t = Φ*Y_{t-1} + e
+```
 
-`ρ` denotes the correlation between the error terms. `ρ` = 0 if autocorrelation does not exist and `e_t` is a random and independent error term.
+We can see that `Y_t` depends on its lagged value `Y_t-1` and another random component `e_t` that is uncorrelated over time with zero mean and constant variance. `Φ` denotes the correlation between the error terms. `Φ` = 0 if autocorrelation does not exist and `Y_t` is a random and independent error term.
 
 ## Integrated `I(d)`
 
@@ -28,6 +28,13 @@ If the series is nonstationary, however, we will need to do **differencing** to 
 ## Moving Average `MA(q)`
 
 If AR represents the responses as a combination of the previous responses with lags p, MA represents the error of the model as a combination of previous error terms `e_t`. `q` represents the number of error terms included in the model.
+
+----
+In general, the equation for ARIMA looks like:
+
+```
+
+```
 
 Further readings and source:
 - [Introduction to ARIMA: nonseasonal models by Bob Nau, Duke University](https://people.duke.edu/~rnau/411arim.htm)
