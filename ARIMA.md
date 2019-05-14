@@ -30,4 +30,5 @@ If the series is nonstationary, however, we will need to do **differencing** to 
 If AR represents the responses as a combination of the previous responses with lags p, MA represents the error of the model as a combination of previous error terms `e_t`. `q` represents the number of error terms included in the model.
 
 Further readings and source:
+- [Introduction to ARIMA: nonseasonal models by Bob Nau, Duke University](https://people.duke.edu/~rnau/411arim.htm)
 - [Introduction to Forecasting with ARIMA in R by Ruslana Dalinina](https://www.datascience.com/blog/introduction-to-forecasting-with-arima-in-r-learn-data-science-tutorials)
