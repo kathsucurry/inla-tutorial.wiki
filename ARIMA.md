@@ -2,12 +2,14 @@
 
 Nope! The ARIMA we will be talking about is a type of statistical model for *time series* data and is short for **Autoregressive Integrated Moving Average**. *A Japanese restaurant with that name does exist in Hong Kong, though~*
 
+## Key components
+
 From the name itself, we can derive its 3 main components:
 1. [Autoregressive `AR(p)`](#autoregressive-arp)
 2. [Integrated `I(d)`](#integrated-id)
 3. [Moving Average `MA(q)`](#moving-average-maq)
 
-## Autoregressive `AR(p)` 
+### Autoregressive `AR(p)` 
 
 **Autocorrelation** exists when the *error terms are correlated* - a possibility we always need to consider when dealing with **time-series data**. If it does exist, the most common framework we use is the AR model where the predictors consist of the response variables *from the previous time period*. The order `p` represents the number of lags.
 
@@ -19,22 +21,23 @@ For instance, AR(1) can be specified by the equation below.
 
 We can see that `Y_t` depends on its lagged value `Y_t-1` and another random component `e_t` that is uncorrelated over time with zero mean and constant variance. `Φ` denotes the correlation between the error terms. `Φ` = 0 if autocorrelation does not exist and `Y_t` is a random and independent error term.
 
-## Integrated `I(d)`
+### Integrated `I(d)`
 
 If the probability distribution i.e., the mean and variance in the series are the same for all starting values of `t`, then we can say that the model is **stationary**. If this is the case, then we can just do **ARMA** model.
 
 If the series is nonstationary, however, we will need to do **differencing** to stabilize the series such that the stationary assumption is met. `d` represents the degree of the differencing, or the number of times the differencing is done.
 
-## Moving Average `MA(q)`
+### Moving Average `MA(q)`
 
 If AR represents the responses as a combination of the previous responses with lags p, MA represents the error of the model as a combination of previous error terms `e_t`. `q` represents the number of error terms included in the model.
 
-----
+## Putting those components together
+
 In general, the equation for ARIMA looks like:
 
-```
-
-```
+<p align="center">
+  <img src="/katsudon16/inla-tutorial/wiki/images/equation_arima.PNG" height="80">
+</p>
 
 Further readings and source:
 - [Introduction to ARIMA: nonseasonal models by Bob Nau, Duke University](https://people.duke.edu/~rnau/411arim.htm)
