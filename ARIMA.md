@@ -13,9 +13,9 @@ From the name itself, we can derive its 3 main components:
 
 For instance, AR(1) can be specified by the equation below.
 
-```
-Y_t = Φ*Y_{t-1} + e
-```
+<p align="center">
+  <img src="/katsudon16/inla-tutorial/wiki/images/equation_ar1.PNG" height="80">
+</p>
 
 We can see that `Y_t` depends on its lagged value `Y_t-1` and another random component `e_t` that is uncorrelated over time with zero mean and constant variance. `Φ` denotes the correlation between the error terms. `Φ` = 0 if autocorrelation does not exist and `Y_t` is a random and independent error term.
 
