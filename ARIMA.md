@@ -1,5 +1,15 @@
-# What is Autocorrelation (AR)?
+# ARIMA, a Japanese restaurant?
 
+Nope! The ARIMA we will be talking about is a type of statistical model for *time series* data and is short for **Autoregressive Integrated Moving Average**. A Japanese restaurant with that name does exist in Hong Kong, though~
+
+From the name itself, we can derive its 3 main components:
+1. [Autoregressive - AR(p)](#autoregressive---arp)
+2. [Integrated - I(d)](#integrated---id)
+3. [Moving Average - MA(q)](#moving-average---maq)
+
+## Autoregressive - AR(p)
+
+In an autoregressive model is used when a value from a time series data is regressed from 
 AR **exists** when the *error terms are correlated*; we should always consider the possibility when we are dealing with **time-series data**.
 
 # How to test the existence of AR?
@@ -18,3 +28,7 @@ AR(1) is the most common framework to model AR. In this model, `e_t` depends on 
 </p>
 
 where `ρ` denotes the correlation between the error terms. `ρ` = 0 if autocorrelation does not exist and `e_t` is a random and independent error term.
+
+## Integrated - I(d)
+
+## Moving Average - MA(q)
