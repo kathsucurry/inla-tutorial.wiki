@@ -5,7 +5,7 @@ Nope! The ARIMA we will be talking about is a type of statistical model for *tim
 From the name itself, we can derive its 3 main components:
 1. [Autoregressive `AR(p)`](#autoregressive-arp)
 2. [Integrated `I(d)`](#integrated-id)
-3. [Moving Average - MA(q)](#moving-average---maq)
+3. [Moving Average `MA(q)`](#moving-average-maq)
 
 ## Autoregressive `AR(p)` 
 
@@ -21,4 +21,13 @@ For instance, AR(1) can be specified by the equation below. We can see that `e_t
 
 ## Integrated `I(d)`
 
-## Moving Average - MA(q)
+If the probability distribution i.e., the mean and variance in the series are the same for all starting values of `t`, then we can say that the model is **stationary**. If this is the case, then we can just do **ARMA** model.
+
+If the series is nonstationary, however, we will need to do **differencing** to stabilize the series such that the stationary assumption is met. `d` represents the degree of the differencing, or the number of times the differencing is done.
+
+## Moving Average `MA(q)`
+
+If AR represents the responses as a combination of the previous responses with lags p, MA represents the error of the model as a combination of previous error terms `e_t`. `q` represents the number of error terms included in the model.
+
+Further readings and source:
+- [Introduction to Forecasting with ARIMA in R by Ruslana Dalinina](https://www.datascience.com/blog/introduction-to-forecasting-with-arima-in-r-learn-data-science-tutorials)
