@@ -33,11 +33,15 @@ If AR represents the responses as a combination of the previous responses with l
 
 ## Putting those components together
 
-In general, the equation for ARIMA looks like:
+In general, the equation for `ARIMA(p,d,q)` looks like:
 
 <p align="center">
-  <img src="/katsudon16/inla-tutorial/wiki/images/equation_arima.PNG" height="80">
+  <img src="/katsudon16/inla-tutorial/wiki/images/equation_arima.PNG" height="180">
 </p>
+
+[Professor Bob Nau](https://people.duke.edu/~rnau/411arim.htm) has written a really nice explanation on different combinations of ARIMA parameters, so we highly recommend you to take a look!
+
+## Moving on to ARIMA R code
 
 Further readings and source:
 - [Introduction to ARIMA: nonseasonal models by Bob Nau, Duke University](https://people.duke.edu/~rnau/411arim.htm)
