@@ -74,9 +74,10 @@ The tutorial code below follows the tutorial written by [Ruslana Dalinina](https
 There are several steps we need to go through when fitting an ARIMA model:
 1. [Loading all required libraries and data](#1-loading-all-required-libraries-and-data)
 2. [How do my data look like?](#2-how-do-my-data-look-like)
-3. [How to determine the parameters?](#3-how-to-determine-the-parameters)
-4. [Fitting the model](#4-fitting-the-model)
-5. [Forecasting?](#5-forecasting)
+3. [Remove the seasonality](#3-remove-the-seasonality)
+4. [How to determine the parameters?](#4-how-to-determine-the-parameters)
+5. [Fitting the model](#5-fitting-the-model)
+6. [Forecasting?](#6-forecasting)
 
 ### 1. Loading all required libraries and data
 
@@ -135,16 +136,34 @@ ggplot() +
   <img src="/katsudon16/inla-tutorial/wiki/images/plot_arima_series_3.PNG">
 </p>
 
-### 3. How to determine the parameters?
+### 3. Remove the seasonality
+
+Seasonality refers to the fluctuations related to the *calendar cycles*. Why would we want to deseasonalize the series before proceeding to the next steps? This [answer](https://stats.stackexchange.com/questions/130917/why-should-we-remove-seasonality-from-a-time-series) provides clear explanation; basically, the two main reasons are:
+- For convenience, especially when dealing with multiple series at the same time
+- For trend extraction; many series are inherently seasonal and hence, the seasonality does not actually provide much information
+
+So let's deseasonalize the series!
+
+```
+# clean the data to remove NAs by month
+clean_count_ma = ts(na.omit(daily_data$ma_cnt), frequency=30)
+
+# decompose the series to calculate the seasonal component
+# run plot(decomp) to see the decomposition result
+decomp = stl(clean_count_ma, s.window="periodic")
+
+# deseasonalize the series
+deseasonal_cnt = seasadj(decomp)
+```
+
+### 4. How to determine the parameters?
 
 1. Resolve the nonstationarity by defining `d`
 
 First, we need to assess the **stationarity** of the series. We use the **augmented Dickey-Fuller (ADF)** (`adf.test()`) as the formal statistical test for stationarity where its null hypothesis (H0) assumes that the time series is nonstationary. The test examines whether the change in Y can be explained by lagged value; if the lagged value has no relevance towards the change in Y, then the series is nonstationary and H0 will not be rejected.
 
 ```
-# clean the data to remove NAs
-clean_count_ma = ts(na.omit(daily_data$ma_cnt), frequency=30)
-adf.test(clean_count_ma, alternative="stationary")
+adf.test(deseasonal_cnt, alternative="stationary")
 ```
 
 Output:
@@ -152,14 +171,14 @@ Output:
 #        Augmented Dickey-Fuller Test
 # 
 # data:  clean_count_ma
-# Dickey-Fuller = -0.2557, Lag order = 8, p-value = 0.99
+Dickey-Fuller = -0.18385, Lag order = 8, p-value = 0.99
 # alternative hypothesis: stationary
 ```
 
 The resulted p-value is >0.05, hence it fails to reject H0. Now that we know the series is nonstationary, we will need to experiment with the differencing order `d`. Start with `d` = 1 and re-evaluate whether further differencing is needed.
 
 ```
-count_d1 = diff(clean_count_ma, differences = 1)
+count_d1 = diff(deseasonal_cnt, differences = 1)
 plot(count_d1)
 adf.test(count_d1, alternative = "stationary")
 ```
@@ -173,7 +192,7 @@ Output:
 #         Augmented Dickey-Fuller Test
 # 
 # data:  count_d1
-# Dickey-Fuller = -9.9055, Lag order = 8, p-value = 0.01
+# Dickey-Fuller = -9.9255, Lag order = 8, p-value = 0.01
 # alternative hypothesis: stationary
 ```
 
@@ -190,7 +209,32 @@ Acf(count_d1, main="")
 Pacf(count_d1, main="")
 ```
 
+Output:
+<p align="center">
+  <img src="/katsudon16/inla-tutorial/wiki/images/plot_arima_acf.PNG">
+</p>
+<p align="center">
+  <img src="/katsudon16/inla-tutorial/wiki/images/plot_arima_pacf.PNG">
+</p>
+
+ACF plot shows significant autocorrelations at lag 1 and 2 and beyond while PACF plot shows significant spikes at lag 1 and 7. Therefore, we would want to test the models with `p` = 1 or 2 and `q` = 7.
+
 ### 4. Fitting the model
+
+According to the previous step, we can test with the combinations of `p`, `d`, and `q`, where:
+- `p` could be 1, 2, ...
+- `d` is 1
+- `q` could be 1 and 7
+
+We then compare those models with information criteria such as AIC and BIC.
+
+Let's say, fitting an ARIMA(p=1, d=1, q=1) would be:
+```
+comb111 = arima(count_d1, order=c(1,1,1))
+tsdisplay(residuals(comb111), lag.max=45, main='(1,1,1) Model Residuals')
+```
+
+
 ### 5. Forecasting?
 
 
