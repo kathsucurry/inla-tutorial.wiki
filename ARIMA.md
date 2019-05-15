@@ -40,7 +40,13 @@ ARIMA uses previous lags of the series in the model. That is why a more stable s
 If the original series does not have steady distribution properties over time, then the change between periods might! So by differencing, we subtract one period's value from the previous period's values:
 
 <p align="center">
-  <img src="/katsudon16/inla-tutorial/wiki/images/equation_diff.PNG">
+  <img src="/katsudon16/inla-tutorial/wiki/images/equation_diff.PNG", height="80">
+</p>
+
+The same for higher order differences. For `d` = 2:
+
+<p align="center">
+  <img src="/katsudon16/inla-tutorial/wiki/images/equation_diff2.PNG", height="120">
 </p>
 
 ### Moving Average `MA(q)`
@@ -50,7 +56,6 @@ If AR represents the responses as a combination of the previous responses with l
 **IMPORTANT NOTE!!**
 
 > The Moving Average here is **NOT THE SAME** as the moving average method that is used to *smoothen* a series by taking an average of k periods of the series. The MA(q) in ARIMA refers to the *error lags and combinations*.
-
 
 ## Putting those components together
 
