@@ -67,7 +67,31 @@ In general, the equation for `ARIMA(p,d,q)` looks like:
 
 [Professor Bob Nau](https://people.duke.edu/~rnau/411arim.htm) has written a really nice explanation on what different combinations of ARIMA parameters mean, so we highly recommend you to take a look!
 
-## Moving on to the ARIMA R code!
+## Let's code!
+
+The tutorial code below follows the tutorial written by [Ruslana Dalinina](https://www.datascience.com/blog/introduction-to-forecasting-with-arima-in-r-learn-data-science-tutorials). We will be using the same dataset, which is the [daily bicycles checkouts data from a bike-sharing service](https://archive.ics.uci.edu/ml/datasets/Bike+Sharing+Dataset).
+
+There are several steps we need to go through when fitting an ARIMA model:
+1. [Loading all required libraries](#1-loading-all-required-libraries)
+2. [What does my data look like?](#2-what-does-my-data-look-like)
+3. [Resolving nonstationarity if it exists](#3-resolving-nonstationarity-if-it-exists)
+4. [Fitting the model](#4-fitting-the-model)
+5. [Forecasting?](#5-forecasting)
+
+### 1. Loading all required libraries
+
+```
+library("ggplot2")
+library("forecast")
+library("tseries")
+
+daily_data = read.csv("day.csv", header=T, stringsAsFactors=F)
+```
+
+### 2. What does my data look like?
+### 3. Resolving nonstationarity if it exists
+### 4. Fitting the model
+### 5. Forecasting?
 
 
 
