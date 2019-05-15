@@ -29,7 +29,19 @@ If the series is nonstationary, however, we will need to do **differencing** to 
 
 *Why do we need to resolve the nonstationarity?*
 
-ARIMA uses previous lags of the series in the model. That is why a more stable series would be more ideal as it includes lower uncertainty.
+ARIMA uses previous lags of the series in the model. That is why a more stable series would be more ideal as it includes lower uncertainty. The images below ([source](https://www.datascience.com/blog/introduction-to-forecasting-with-arima-in-r-learn-data-science-tutorials)) display how stationary and non-stationary series differ; we can see the mean of the stationary series is steady.
+
+<p align="center">
+  <img src="/katsudon16/inla-tutorial/wiki/images/plot_stationary_vs_nonstationary.PNG">
+</p>
+
+*Okay... But what is differencing?*
+
+If the original series does not have steady distribution properties over time, then the change between periods might! So by differencing, we subtract one period's value from the previous period's values:
+
+<p align="center">
+  <img src="/katsudon16/inla-tutorial/wiki/images/equation_diff.PNG">
+</p>
 
 ### Moving Average `MA(q)`
 
@@ -50,7 +62,9 @@ In general, the equation for `ARIMA(p,d,q)` looks like:
 
 [Professor Bob Nau](https://people.duke.edu/~rnau/411arim.htm) has written a really nice explanation on what different combinations of ARIMA parameters mean, so we highly recommend you to take a look!
 
-## Moving on to ARIMA R code
+## Moving on to the ARIMA R code!
+
+
 
 Further readings and source:
 - [ARIMA Models, PennState](https://newonlinecourses.science.psu.edu/stat501/node/362/)
