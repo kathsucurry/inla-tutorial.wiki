@@ -137,7 +137,7 @@ ggplot() +
 
 ### 3. How to determine the parameters?
 
-1. `d`
+1. Resolve the nonstationarity by defining `d`
 
 First, we need to assess the **stationarity** of the series. We use the **augmented Dickey-Fuller (ADF)** (`adf.test()`) as the formal statistical test for stationarity where its null hypothesis (H0) assumes that the time series is nonstationary. The test examines whether the change in Y can be explained by lagged value; if the lagged value has no relevance towards the change in Y, then the series is nonstationary and H0 will not be rejected.
 
@@ -177,10 +177,18 @@ Output:
 # alternative hypothesis: stationary
 ```
 
-From the plot, we could see that the series oscillates around 0 and there is no clear trend. The ADF test (p-value <= 0.05) also shows that the nonstationarity has been resolved.
+From the plot, we could see that the series oscillates around 0 and there is no clear trend. The ADF test (p-value <= 0.05) also shows that the nonstationarity has been resolved. Hence, `d` = 1.
 
-In order to determine `p` and `q`, we can use the autocorrelation function (ACF) and the partial autocorrelation function (PACF) plots. ACF measures the relationship between `Y_t` and {`Y_{t-1}`, ..., `Y_{t-k}`} given the autocorrelation assumption. PACF, on the other hand, only measures the correlation between `Y_t` and `Y_{t-k}` (excluding the influence of the observations in-between).
+2. Find `p` and `q`
 
+In order to determine `p` and `q`, we can use the autocorrelation function (ACF) and the partial autocorrelation function (PACF) plots.
+- ACF measures the relationship between `Y_t` and {`Y_{t-1}`, ..., `Y_{t-k}`} given the autocorrelation assumption; we can use it to determine the order `q` for `MA(q)` model
+- PACF, on the other hand, only measures the correlation between `Y_t` and `Y_{t-k}` (excluding the influence of the observations in-between); we can use it to determine the order `p` for `AR(p)` model
+
+```
+Acf(count_d1, main="")
+Pacf(count_d1, main="")
+```
 
 ### 4. Fitting the model
 ### 5. Forecasting?
