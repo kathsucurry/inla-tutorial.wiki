@@ -77,7 +77,6 @@ There are several steps we need to go through when fitting an ARIMA model:
 3. [Remove the seasonality](#3-remove-the-seasonality)
 4. [How to determine the parameters?](#4-how-to-determine-the-parameters)
 5. [Fitting the model](#5-fitting-the-model)
-6. [Forecasting?](#6-forecasting)
 
 ### 1. Loading all required libraries and data
 
@@ -221,23 +220,75 @@ ACF plot shows significant autocorrelations at lag 1 and 2 and beyond while PACF
 
 ### 4. Fitting the model
 
-According to the previous step, we can test with the combinations of `p`, `d`, and `q`, where:
-- `p` could be 1, 2, ...
+When fitting the model, we can either explicitly specify the orders `p`, `d`, and `q` or allow `auto.arima()` from the `forecast` package to generate a set of optimal orders. To choose the most optimal model, we can select the model with the lowest specified information criterion, such as AIC or BIC. Let's use AIC in our tutorial!
+
+```
+fit_auto = auto.arima(deseasonal_cnt, seasonal=F)
+fit_auto
+```
+
+Output:
+
+```
+# Series: deseasonal_cnt 
+# ARIMA(2,1,0) 
+# 
+# Coefficients:
+#         ar1     ar2
+#       0.2929  0.1055
+# s.e.  0.0370  0.0370
+# 
+# sigma^2 estimated as 26137:  log likelihood=-4708.32
+# AIC=9422.64   AICc=9422.68   BIC=9436.4
+```
+
+Is the fitted model good enough, though? One way to evaluate the model is to check the ACF and the PACF of the residuals; we might need to iterate the model fitting if autocorrelations within the residuals exist.
+
+```
+tsdisplay(residuals(fit_auto), lag.max=45, main='Auto ARIMA Model Residuals')
+```
+
+<p align="center">
+  <img src="/katsudon16/inla-tutorial/wiki/images/plot_arima_model.PNG">
+</p>
+
+There exist significant autocorrelations at lag 7 according to the plots, which suggests that it might be better to use `p` = 7 or `q` = 7...
+
+According to the previous steps, we can test with the combinations of `p`, `d`, and `q`, where:
+- `p` could be 1, 2, 7, ...
 - `d` is 1
 - `q` could be 1 and 7
 
-We then compare those models with information criteria such as AIC and BIC.
+Let's say we want to fit ARIMA(p=1, d=1, q=1), then we can run the function below:
 
-Let's say, fitting an ARIMA(p=1, d=1, q=1) would be:
 ```
-comb111 = arima(count_d1, order=c(1,1,1))
-tsdisplay(residuals(comb111), lag.max=45, main='(1,1,1) Model Residuals')
+fit111 = arima(deseasonal_cnt, order=c(1,1,1))
 ```
 
+Iterating the fitting process with different parameters produce the following AICs:
 
-### 5. Forecasting?
+```
+# Model orders | AIC
+# ------------------
+# (1, 1, 1)    | 9423.82
+# (2, 1, 1)    | 9424.64
+# (1, 1, 7)    | 9024.56 <-- the lowest
+# (2, 1, 7)    | 9025.91
+# (7, 1, 1)    | 9226.47
+# (7, 1, 7)    | 9028.97
+```
 
+The model with parameters (1, 1, 7) produces the lowest AIC. The ACF and PACF plots also look so much better!
 
+```
+tsdisplay(residuals(fit117), lag.max=15, main='ARIMA(1,1,7) Model Residuals')
+```
+
+Output:
+
+<p align="center">
+  <img src="/katsudon16/inla-tutorial/wiki/images/plot_arima_model_2.PNG">
+</p>
 
 Further readings and source:
 - [ARIMA Models, PennState](https://newonlinecourses.science.psu.edu/stat501/node/362/)
