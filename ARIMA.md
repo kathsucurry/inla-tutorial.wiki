@@ -72,7 +72,7 @@ In general, the equation for `ARIMA(p,d,q)` looks like:
 The tutorial code below follows the tutorial written by [Ruslana Dalinina](https://www.datascience.com/blog/introduction-to-forecasting-with-arima-in-r-learn-data-science-tutorials). We will be using the same dataset, which is the [daily bicycles checkouts data from a bike-sharing service](https://archive.ics.uci.edu/ml/datasets/Bike+Sharing+Dataset).
 
 There are several steps we need to go through when fitting an ARIMA model:
-1. [Loading all required libraries](#1-loading-all-required-libraries)
+1. [Loading all required libraries and data](#1-loading-all-required-libraries-and-data)
 2. [How do my data look like?](#2-how-do-my-data-look-like)
 3. [Resolving nonstationarity if it exists](#3-resolving-nonstationarity-if-it-exists)
 4. [Fitting the model](#4-fitting-the-model)
@@ -100,6 +100,39 @@ ggplot(daily_data, aes(Date, cnt)) +
 
 <p align="center">
   <img src="/katsudon16/inla-tutorial/wiki/images/plot_arima_series.PNG">
+</p>
+
+One possible issue with the current data is that outliers may exist, for instance, when the number dropped significantly to 22 on 2012/10/29. We can run `tsclean()` to identify and replace those outliers through smoothing and decomposition.
+
+```
+# convert to time series
+count_ts = ts(daily_data[, c("cnt")])
+
+# run tsclean
+daily_data$clean_cnt = tsclean(count_ts)
+
+ggplot(daily_data, aes(Date, clean_cnt)) +
+  geom_line() + scale_x_date('month')  + ylab("Daily Bike Checkouts")
+```
+<p align="center">
+  <img src="/katsudon16/inla-tutorial/wiki/images/plot_arima_series_2.PNG">
+</p>
+
+Looks better but still a bit too volatile... In order to further smoothen the series, we can run the **moving average** method. This moving average is **NOT THE SAME** as the ARIMA's MA. In this method, we replace the value in period `t` by the average of all values between `[t-k, t+k]` inclusive. Higher `k` would lead to a *wider window*, hence, a smoother series.
+
+```
+# using a weekly moving average
+daily_data$ma_cnt = ma(daily_data$clean_cnt, order=7)
+
+# plot the ma result against the previous result
+ggplot() +
+  geom_line(data=daily_data, aes(x=Date, y=clean_cnt, colour="Counts"), size=1) +
+  geom_line(data=daily_data, aes(x=Date, y=ma_cnt, colour="Weekly Moving Average"), size=1)  +
+  scale_color_manual(values=c("#000000","#F25CAC")) +
+  ylab("Bicycle Count")
+```
+<p align="center">
+  <img src="/katsudon16/inla-tutorial/wiki/images/plot_arima_series_3.PNG">
 </p>
 
 ### 3. Resolving nonstationarity if it exists
