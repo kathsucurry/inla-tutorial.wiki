@@ -27,9 +27,18 @@ If the probability distribution i.e., the mean and variance in the series are th
 
 If the series is nonstationary, however, we will need to do **differencing** to stabilize the series such that the stationary assumption is met. `d` represents the degree of the differencing, or the number of times the differencing is done.
 
+*Why do we need to resolve the nonstationarity?*
+
+ARIMA uses previous lags of the series in the model. That is why a more stable series would be more ideal as it includes lower uncertainty.
+
 ### Moving Average `MA(q)`
 
 If AR represents the responses as a combination of the previous responses with lags p, MA represents the error of the model as a combination of previous error terms `e_t`. `q` represents the number of error terms included in the model.
+
+**IMPORTANT NOTE!!**
+
+> The Moving Average here is **NOT THE SAME** as the moving average method that is used to *smoothen* a series by taking an average of k periods of the series. The MA(q) in ARIMA refers to the *error lags and combinations*.
+
 
 ## Putting those components together
 
@@ -39,10 +48,11 @@ In general, the equation for `ARIMA(p,d,q)` looks like:
   <img src="/katsudon16/inla-tutorial/wiki/images/equation_arima.PNG" height="180">
 </p>
 
-[Professor Bob Nau](https://people.duke.edu/~rnau/411arim.htm) has written a really nice explanation on different combinations of ARIMA parameters, so we highly recommend you to take a look!
+[Professor Bob Nau](https://people.duke.edu/~rnau/411arim.htm) has written a really nice explanation on what different combinations of ARIMA parameters mean, so we highly recommend you to take a look!
 
 ## Moving on to ARIMA R code
 
 Further readings and source:
+- [ARIMA Models, PennState](https://newonlinecourses.science.psu.edu/stat501/node/362/)
 - [Introduction to ARIMA: nonseasonal models by Bob Nau, Duke University](https://people.duke.edu/~rnau/411arim.htm)
 - [Introduction to Forecasting with ARIMA in R by Ruslana Dalinina](https://www.datascience.com/blog/introduction-to-forecasting-with-arima-in-r-learn-data-science-tutorials)
