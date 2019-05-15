@@ -74,7 +74,7 @@ The tutorial code below follows the tutorial written by [Ruslana Dalinina](https
 There are several steps we need to go through when fitting an ARIMA model:
 1. [Loading all required libraries and data](#1-loading-all-required-libraries-and-data)
 2. [How do my data look like?](#2-how-do-my-data-look-like)
-3. [Resolving nonstationarity if it exists](#3-resolving-nonstationarity-if-it-exists)
+3. [How to determine the parameters?](#3-how-to-determine-the-parameters)
 4. [Fitting the model](#4-fitting-the-model)
 5. [Forecasting?](#5-forecasting)
 
@@ -118,7 +118,7 @@ ggplot(daily_data, aes(Date, clean_cnt)) +
   <img src="/katsudon16/inla-tutorial/wiki/images/plot_arima_series_2.PNG">
 </p>
 
-Looks better but still a bit too volatile... In order to further smoothen the series, we can run the **moving average** method. This moving average is **NOT THE SAME** as the ARIMA's MA. In this method, we replace the value in period `t` by the average of all values between `[t-k, t+k]` inclusive. Higher `k` would lead to a *wider window*, hence, a smoother series.
+Looks better but still a bit too volatile... In order to further smoothen the series, we can run the **moving average** method. Again, this moving average is **NOT THE SAME** as the ARIMA's MA. In this method, we replace the value in period `t` by the average of all values between `[t-k, t+k]` inclusive. Higher `k` would lead to a *wider window*, hence, a smoother series.
 
 ```
 # using a weekly moving average
@@ -135,7 +135,53 @@ ggplot() +
   <img src="/katsudon16/inla-tutorial/wiki/images/plot_arima_series_3.PNG">
 </p>
 
-### 3. Resolving nonstationarity if it exists
+### 3. How to determine the parameters?
+
+1. `d`
+
+First, we need to assess the **stationarity** of the series. We use the **augmented Dickey-Fuller (ADF)** (`adf.test()`) as the formal statistical test for stationarity where its null hypothesis (H0) assumes that the time series is nonstationary. The test examines whether the change in Y can be explained by lagged value; if the lagged value has no relevance towards the change in Y, then the series is nonstationary and H0 will not be rejected.
+
+```
+# clean the data to remove NAs
+clean_count_ma = ts(na.omit(daily_data$ma_cnt), frequency=30)
+adf.test(clean_count_ma, alternative="stationary")
+```
+
+Output:
+```
+#        Augmented Dickey-Fuller Test
+# 
+# data:  clean_count_ma
+# Dickey-Fuller = -0.2557, Lag order = 8, p-value = 0.99
+# alternative hypothesis: stationary
+```
+
+The resulted p-value is >0.05, hence it fails to reject H0. Now that we know the series is nonstationary, we will need to experiment with the differencing order `d`. Start with `d` = 1 and re-evaluate whether further differencing is needed.
+
+```
+count_d1 = diff(clean_count_ma, differences = 1)
+plot(count_d1)
+adf.test(count_d1, alternative = "stationary")
+```
+Output:
+
+<p align="center">
+  <img src="/katsudon16/inla-tutorial/wiki/images/plot_arima_series_4.PNG">
+</p>
+
+```
+#         Augmented Dickey-Fuller Test
+# 
+# data:  count_d1
+# Dickey-Fuller = -9.9055, Lag order = 8, p-value = 0.01
+# alternative hypothesis: stationary
+```
+
+From the plot, we could see that the series oscillates around 0 and there is no clear trend. The ADF test (p-value <= 0.05) also shows that the nonstationarity has been resolved.
+
+In order to determine `p` and `q`, we can use the autocorrelation function (ACF) and the partial autocorrelation function (PACF) plots. ACF measures the relationship between `Y_t` and {`Y_{t-1}`, ..., `Y_{t-k}`} given the autocorrelation assumption. PACF, on the other hand, only measures the correlation between `Y_t` and `Y_{t-k}` (excluding the influence of the observations in-between).
+
+
 ### 4. Fitting the model
 ### 5. Forecasting?
 
