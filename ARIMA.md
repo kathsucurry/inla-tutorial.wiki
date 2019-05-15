@@ -73,12 +73,12 @@ The tutorial code below follows the tutorial written by [Ruslana Dalinina](https
 
 There are several steps we need to go through when fitting an ARIMA model:
 1. [Loading all required libraries](#1-loading-all-required-libraries)
-2. [What does my data look like?](#2-what-does-my-data-look-like)
+2. [How do my data look like?](#2-how-do-my-data-look-like)
 3. [Resolving nonstationarity if it exists](#3-resolving-nonstationarity-if-it-exists)
 4. [Fitting the model](#4-fitting-the-model)
 5. [Forecasting?](#5-forecasting)
 
-### 1. Loading all required libraries
+### 1. Loading all required libraries and data
 
 ```
 library("ggplot2")
@@ -88,7 +88,20 @@ library("tseries")
 daily_data = read.csv("day.csv", header=T, stringsAsFactors=F)
 ```
 
-### 2. What does my data look like?
+### 2. How do my data look like?
+
+Before fitting the model right away, it is really important to be aware of how your data look like. A good starting point is to plot the series to visually examine it:
+
+```
+daily_data$Date = as.Date(daily_data$dteday)
+ggplot(daily_data, aes(Date, cnt)) +
+  geom_line() + scale_x_date('month')  + ylab("Daily Bike Checkouts")
+```
+
+<p align="center">
+  <img src="/katsudon16/inla-tutorial/wiki/images/plot_arima_series.PNG">
+</p>
+
 ### 3. Resolving nonstationarity if it exists
 ### 4. Fitting the model
 ### 5. Forecasting?
