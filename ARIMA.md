@@ -2,6 +2,8 @@
 
 Nope! The ARIMA we will be talking about is a type of statistical model for *time series* data and is short for **Autoregressive Integrated Moving Average**. *A Japanese restaurant with that name does exist in Hong Kong, though~*
 
+In this tutorial, we will be discussing [the key components in ARIMA](#key-components) and how we can [run ARIMA in R](#lets-code). So let's dive in!
+
 ## Key components
 
 From the name itself, we can derive its 3 main components:
@@ -23,13 +25,13 @@ We can see that `Y_t` depends on its lagged value `Y_t-1` and another random com
 
 ### Integrated `I(d)`
 
-If the probability distribution i.e., the mean and variance in the series are the same for all starting values of `t`, then we can say that the model is **stationary**. If this is the case, then we can just do **ARMA** model.
+If the probability distribution i.e., the mean and variance in the series are the same for all starting values of `t`, then we can say that the model is **stationary**. If this is the case, then we can just do **ARMA** model (without **I**).
 
 If the series is nonstationary, however, we will need to do **differencing** to stabilize the series such that the stationary assumption is met. `d` represents the degree of the differencing, or the number of times the differencing is done.
 
 *Why do we need to resolve the nonstationarity?*
 
-ARIMA uses previous lags of the series in the model. That is why a more stable series would be more ideal as it includes lower uncertainty. The images below ([source](https://www.datascience.com/blog/introduction-to-forecasting-with-arima-in-r-learn-data-science-tutorials)) display how stationary and non-stationary series differ; we can see the mean of the stationary series is steady.
+ARIMA uses previous lags of the series in the model. That is why a more stable series would be more ideal as it includes lower uncertainty. The images below ([source](https://www.datascience.com/blog/introduction-to-forecasting-with-arima-in-r-learn-data-science-tutorials)) display how stationary and non-stationary series differ; we can see the mean of the stationary series is steady compared to the nonstationary series.
 
 <p align="center">
   <img src="/katsudon16/inla-tutorial/wiki/images/plot_stationary_vs_nonstationary.PNG">
@@ -43,7 +45,7 @@ If the original series does not have steady distribution properties over time, t
   <img src="/katsudon16/inla-tutorial/wiki/images/equation_diff.PNG", height="80">
 </p>
 
-The same for higher order differences. For `d` = 2:
+Same for higher order differences e.g., for `d` = 2:
 
 <p align="center">
   <img src="/katsudon16/inla-tutorial/wiki/images/equation_diff2.PNG", height="120">
@@ -51,11 +53,11 @@ The same for higher order differences. For `d` = 2:
 
 ### Moving Average `MA(q)`
 
-If AR represents the responses as a combination of the previous responses with lags p, MA represents the error of the model as a combination of previous error terms `e_t`. `q` represents the number of error terms included in the model.
+If AR represents the responses as a combination of the previous responses with lags `p`, MA represents the **error** of the model as a combination of previous error terms `e_t`. `q` represents the number of error terms included in the model.
 
 **IMPORTANT NOTE!!**
 
-> The Moving Average here is **NOT THE SAME** as the moving average method that is used to *smoothen* a series by taking an average of k periods of the series. The MA(q) in ARIMA refers to the *error lags and combinations*.
+> The Moving Average here is **NOT THE SAME** as the moving average method that is used to *smoothen* a series by replacing every observation with the average of `k` observations in the consecutive periods. The `MA(q)` in ARIMA refers to the *error lags and combinations*.
 
 ## Putting those components together
 
@@ -69,7 +71,7 @@ In general, the equation for `ARIMA(p,d,q)` looks like:
 
 ## Let's code!
 
-The tutorial code below follows the tutorial written by [Ruslana Dalinina](https://www.datascience.com/blog/introduction-to-forecasting-with-arima-in-r-learn-data-science-tutorials). We will be using the same dataset, which is the [daily bicycles checkouts data from a bike-sharing service](https://archive.ics.uci.edu/ml/datasets/Bike+Sharing+Dataset).
+The tutorial code below follows the tutorial written by [Ruslana Dalinina](https://www.datascience.com/blog/introduction-to-forecasting-with-arima-in-r-learn-data-science-tutorials). We will be using the same [daily bicycles checkouts data from a bike-sharing service](https://archive.ics.uci.edu/ml/datasets/Bike+Sharing+Dataset) dataset.
 
 There are several steps we need to go through when fitting an ARIMA model:
 1. [Loading all required libraries and data](#1-loading-all-required-libraries-and-data)
@@ -157,9 +159,11 @@ deseasonal_cnt = seasadj(decomp)
 
 ### 4. How to determine the parameters?
 
-1. Resolve the nonstationarity by defining `d`
+When it comes to defining the parameters (p,d,q), we can either manually define them or we can let R package to do it manually using `auto.arima()` function. To be able to understand and define those parameters manually is still important, though, and we'll see why!
 
-First, we need to assess the **stationarity** of the series. We use the **augmented Dickey-Fuller (ADF)** (`adf.test()`) as the formal statistical test for stationarity where its null hypothesis (H0) assumes that the time series is nonstationary. The test examines whether the change in Y can be explained by lagged value; if the lagged value has no relevance towards the change in Y, then the series is nonstationary and H0 will not be rejected.
+1. Resolve the nonstationarity through `d`
+
+First, we need to assess the **stationarity** of the series. We use the **augmented Dickey-Fuller (ADF)** (`adf.test()`) as the formal statistical test for stationarity where its null hypothesis (H0) assumes that the time series is nonstationary. The test examines whether the change in Y can be explained by lagged values; if the lagged values have no relevance towards the change in Y, then the series is nonstationary and H0 will not be rejected.
 
 ```
 adf.test(deseasonal_cnt, alternative="stationary")
@@ -216,11 +220,11 @@ Output:
   <img src="/katsudon16/inla-tutorial/wiki/images/plot_arima_pacf.PNG">
 </p>
 
-ACF plot shows significant autocorrelations at lag 1 and 2 and beyond while PACF plot shows significant spikes at lag 1 and 7. Therefore, we would want to test the models with `p` = 1 or 2 and `q` = 7.
+ACF plot shows significant autocorrelations at lag 1 and 2 while PACF plot shows significant spikes at lag 1 and 7. Therefore, we would want to test the models with `p` = 1 or 7 and `q` = 1 or 2.
 
-### 4. Fitting the model
+### 5. Fitting the model
 
-When fitting the model, we can either explicitly specify the orders `p`, `d`, and `q` or allow `auto.arima()` from the `forecast` package to generate a set of optimal orders. To choose the most optimal model, we can select the model with the lowest specified information criterion, such as AIC or BIC. Let's use AIC in our tutorial!
+As mentioned before, we can either explicitly specify the orders `p`, `d`, and `q` or allow `auto.arima()` from the `forecast` package to generate a set of optimal orders. To choose the most optimal model, we can select the model with the lowest specified information criterion, such as AIC or BIC. Let's use AIC in our tutorial!
 
 ```
 fit_auto = auto.arima(deseasonal_cnt, seasonal=F)
@@ -242,10 +246,10 @@ Output:
 # AIC=9422.64   AICc=9422.68   BIC=9436.4
 ```
 
-Is the fitted model good enough, though? One way to evaluate the model is to check the ACF and the PACF of the residuals; we might need to iterate the model fitting if autocorrelations within the residuals exist.
+Is the fitted model good enough, though? One way to evaluate the model is to check the ACF plot of the residuals; we might need to iterate the model fitting if all autocorrelations are not within the threshold limits, meaning, the residuals are not behaving like white noise.
 
 ```
-tsdisplay(residuals(fit_auto), lag.max=45, main='Auto ARIMA Model Residuals')
+checkresiduals(fit_auto)
 ```
 
 <p align="center">
