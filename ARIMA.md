@@ -220,7 +220,7 @@ Output:
   <img src="/katsudon16/inla-tutorial/wiki/images/plot_arima_pacf.PNG">
 </p>
 
-ACF plot shows significant autocorrelations at lag 1 and 2 while PACF plot shows significant spikes at lag 1 and 7. Therefore, we would want to test the models with `p` = 1 or 7 and `q` = 1 or 2.
+ACF plot shows significant autocorrelations at lag 1, 2, and 7 while PACF plot shows significant spikes at lag 1 and 7. Therefore, we would want to test the models with `p` = 1 or 7 and `q` = 1, 2, or 7.
 
 ### 5. Fitting the model
 
@@ -246,22 +246,32 @@ Output:
 # AIC=9422.64   AICc=9422.68   BIC=9436.4
 ```
 
-Is the fitted model good enough, though? One way to evaluate the model is to check the ACF plot of the residuals; we might need to iterate the model fitting if all autocorrelations are not within the threshold limits, meaning, the residuals are not behaving like white noise.
+Is the fitted model good enough, though? One way to evaluate the model is to run `checkresiduals()`. `checkresiduals()` function will display the ACF plot of the residuals and by default, running a Ljung-Box test on the residuals. If all autocorrelations are within the threshold limits and the Ljung-Box test gives high p-value, then the residuals are behaving like white noise, meaning, the model is pretty good 👍 
 
 ```
-checkresiduals(fit_auto)
+checkresiduals(fit_auto, lag.max=30)
+```
+
+Output:
+```
+#          Ljung-Box test
+# 
+# data:  Residuals from ARIMA(2,1,0)
+# Q* = 246.19, df = 58, p-value < 2.2e-16
+# 
+# Model df: 2.   Total lags used: 60
 ```
 
 <p align="center">
   <img src="/katsudon16/inla-tutorial/wiki/images/plot_arima_model.PNG">
 </p>
 
-There exist significant autocorrelations at lag 7 according to the plots, which suggests that it might be better to use `p` = 7 or `q` = 7...
+There exist significant autocorrelations at lag 7 according to the ACF plot, which suggests that it might be better to use `q` = 7. Furthermore, running a Ljung-Box test also gives low p-value... So let's try to define the parameters manually (and this is why it's important to know how)!
 
 According to the previous steps, we can test with the combinations of `p`, `d`, and `q`, where:
-- `p` could be 1, 2, 7, ...
+- `p` could be 1 and 7
 - `d` is 1
-- `q` could be 1 and 7
+- `q` could be 1, 2, 7
 
 Let's say we want to fit ARIMA(p=1, d=1, q=1), then we can run the function below:
 
@@ -275,20 +285,29 @@ Iterating the fitting process with different parameters produce the following AI
 # Model orders | AIC
 # ------------------
 # (1, 1, 1)    | 9423.82
-# (2, 1, 1)    | 9424.64
+# (1, 1, 2)    | 9424.35
 # (1, 1, 7)    | 9024.56 <-- the lowest
-# (2, 1, 7)    | 9025.91
 # (7, 1, 1)    | 9226.47
+# (7, 1, 2)    | 9220.45
 # (7, 1, 7)    | 9028.97
 ```
 
-The model with parameters (1, 1, 7) produces the lowest AIC and its ACF and PACF plots also look so much better!
+The model with parameters (1, 1, 7) produces the lowest AIC and its residuals check also seem to be so much better!
 
 ```
-tsdisplay(residuals(fit117), lag.max=15, main='ARIMA(1,1,7) Model Residuals')
+checkresiduals(fit117, lag.max=30)
 ```
 
 Output:
+
+```
+#          Ljung-Box test
+# 
+# data:  Residuals from ARIMA(1,1,7)
+# Q* = 55.162, df = 52, p-value = 0.356
+# 
+# Model df: 8.   Total lags used: 60
+```
 
 <p align="center">
   <img src="/katsudon16/inla-tutorial/wiki/images/plot_arima_model_2.PNG">
