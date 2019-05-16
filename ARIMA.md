@@ -292,7 +292,7 @@ Iterating the fitting process with different parameters produce the following AI
 # (7, 1, 7)    | 9028.97
 ```
 
-The model with parameters (1, 1, 7) produces the lowest AIC and its residuals check also seem to be so much better!
+The model with parameters (1, 1, 7) produces the lowest AIC and its residuals check also seems to be so much better! 👍 
 
 ```
 checkresiduals(fit117, lag.max=30)
