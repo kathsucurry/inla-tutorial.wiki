@@ -10,4 +10,9 @@ We divided the whole Hong Kong region into 4 different areas:
 - North Territories (West)
 - North Territories (East)
 
+<p align="center">
+  <img src="/katsudon16/inla-tutorial/wiki/images/map.PNG">
+</p>
+
+The dataset csv files can be found under the folder [dat](https://github.com/katsudon16/inla-tutorial/tree/master/dat).
 
