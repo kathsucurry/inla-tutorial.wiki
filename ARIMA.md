@@ -314,6 +314,7 @@ Output:
 </p>
 
 Further readings and source:
+- [ARIMA modelling in R, R. Hyndman and G. Athanasopoulos](https://otexts.com/fpp2/arima-r.html)
 - [ARIMA Models, PennState](https://newonlinecourses.science.psu.edu/stat501/node/362/)
 - [Introduction to ARIMA: nonseasonal models by Bob Nau, Duke University](https://people.duke.edu/~rnau/411arim.htm)
 - [Introduction to Forecasting with ARIMA in R by Ruslana Dalinina](https://www.datascience.com/blog/introduction-to-forecasting-with-arima-in-r-learn-data-science-tutorials)
