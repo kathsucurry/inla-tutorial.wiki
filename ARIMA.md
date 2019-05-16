@@ -246,7 +246,7 @@ Output:
 # AIC=9422.64   AICc=9422.68   BIC=9436.4
 ```
 
-Is the fitted model good enough, though? One way to evaluate the model is to run `checkresiduals()`. `checkresiduals()` function will display the ACF plot of the residuals and by default, running a Ljung-Box test on the residuals. If all autocorrelations are within the threshold limits and the Ljung-Box test gives high p-value, then the residuals are behaving like white noise, meaning, the model is pretty good 👍 
+Is the fitted model good enough, though? One way to evaluate the model is to run `checkresiduals()`. `checkresiduals()` function will display the ACF plot of the residuals and by default, running a Ljung-Box test on the residuals. If all autocorrelations are **within the threshold limits** and the Ljung-Box test gives **high p-value**, then the residuals are behaving like *white noise*, meaning, the model is pretty good 👍 
 
 ```
 checkresiduals(fit_auto, lag.max=30)
