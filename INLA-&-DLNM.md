@@ -119,7 +119,7 @@ indcoef <- grep(cond, rownames(inla.fit$summary.fixed))
 inla.coef <- inla.coef[indcoef]
 inla.vcov <- inla.vcov[indvcov,indvcov,drop=FALSE]
 ``` 
-The code above filters out the rownames of both `inla.vcov` and `inla.fit$summary.fixed` that do not contain "cb.meanTemperature". Both `grep()` function calls return the indices of the elements in `inla.coef` and `inla.vcov` that are relevant.
+The code above is obtained from the `crosspred` code itself; it is used to retrieve relevant values when we only pass the `model` parameter. It mainly filters out the rownames of both `inla.vcov` and `inla.fit$summary.fixed` that do not contain "cb.meanTemperature". Both `grep()` function calls return the indices of the elements in `inla.coef` and `inla.vcov` that are relevant.
 
 ```
 # > indcoef
@@ -128,6 +128,31 @@ The code above filters out the rownames of both `inla.vcov` and `inla.fit$summar
 # [1]  2  3  4  5  6  7  8  9 10
 ``` 
 
+Finally, we can run `crosspred` function to see the exposure-lag-response relationship of the mean temperature predictor.
+
+```
+pred.meanTemperature <- crosspred(cb.meanTemperature, at=10:30, bylag=0.2,
+                                  cumul=T, coef=inla.coef, vcov=inla.vcov)
+```
+
 ### 5. Plot the result and evaluate the performance
+
+Plotting the `crosspred` result, we will get:
+
+```
+plot(pred.meanTemperature, xlab="Temperature", zlab="RR", ylab="Lag")
+plot(pred.meanTemperature, "contour",
+     plot.title = title(xlab="Temperature", ylab="Lag", main="Contour Graph"),
+     key.title=title("RR"))
+```
+
+Output:
+<p align="center">
+  <img src="/katsudon16/inla-tutorial/wiki/images/figure_dlnm_inla.PNG">
+</p>
+
+<p align="center">
+  <img src="/katsudon16/inla-tutorial/wiki/images/figure_dlnm_inla_contour.PNG">
+</p>
 
 ## Challenges
