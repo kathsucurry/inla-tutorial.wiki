@@ -6,5 +6,5 @@
   - [How does **DLNM** work?](https://github.com/katsudon16/inla-tutorial/wiki/DLNM)
 * INLA + ...?
   - [Intro to our dataset](https://github.com/katsudon16/inla-tutorial/wiki/Our-Dataset)
-  - [INLA & DLNM!](https://github.com/katsudon16/inla-tutorial/wiki/INLA-&-DLNM)
+  - [INLA & DLNM](https://github.com/katsudon16/inla-tutorial/wiki/INLA-&-DLNM)
   
