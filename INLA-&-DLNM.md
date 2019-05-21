@@ -1,6 +1,6 @@
 How can we use the Bayesian approach, specifically INLA, when fitting a DLNM? This page will discuss how we can incorporate INLA in DLNM functions using our [ovitrap dataset](https://github.com/katsudon16/inla-tutorial/wiki/Our-Dataset) and its existing challenges.
 
-## Implement in R
+## Implement the code in R
 
 There are 5 main steps in running the code in R:
 1. [Load and clean the dataset](#1-load-and-clean-the-dataset)
@@ -13,11 +13,90 @@ So let's talk about the step one-by-one!
 
 ### 1. Load and clean the dataset
 
+Some values in the climate data may include `#`, which indicates incomplete data. We will ignore those symbols and convert the values into valid numbers.
+
+```
+# clean the environment
+rm(list=ls(all=TRUE))
+
+# select an area between: NTS, NTN, KL, HK
+area <- "NTS"
+
+# load from csv file into 'data' variable
+filePath <- paste("../../dat/monthly_data_", area, ".csv", sep="")
+data <- read.csv(filePath, header=T)
+
+# clean data (esp. those with '#')
+for (fieldName in names(data)) {
+  data[[fieldName]] <- as.numeric(gsub("[^.0-9]", "", data[[fieldName]]))
+}
+```
+
 ### 2. Create cross-basis variables
+
+Let's first load the required libraries:
+
+```
+library("INLA")
+library("dlnm")
+library("splines")
+```
+
+Here, we will create crossbasis variables from `temperature_avg` and `total_rain` fields and store them into the `cb.meanTemperature` and `cb.totalRainfall` respectively. We use `lag=8` for the temperature and `lag=5` for the rainfall.
+
+```
+# create crossbasis variables
+cb.meanTemperature <- crossbasis(data$temperature_avg, lag=8)
+cb.totalRainfall <- crossbasis(data$total_rain, lag=5)
+```
+
+Now, `crossbasis` function would generate `v1.lx` field where x = 1, 2, and so on based on the # df. If we want to use more than one crossbasis variables, however, later on `inla` function will complain that the crossbasis variables have duplicated field names. 
+
+```
+# Error in inla.lincomb.section(file = file.ini, data.dir = data.dir, contr = cont.lincomb,  : 
+#   Duplicated name [lincomb.v1.l1] in 'lincomb'; need unique names or NA or ''.
+```
+
+So what we need to do is to modify the field names so that each crossbasis variable would have unique field names. One thing we can do is to add the name of the variable as a *prefix* to the existing field names. For instance,
+
+```
+# variable name: cb.meanTemperature
+# field names  : v1.l1, v1.l2, v1.l3 (run "colnames(cb.meanTemperature)")
+# updated -----> cb.meanTemperaturev1.l1, cb.meanTemperaturev1.l2, cb.meanTemperaturev1.l3
+```
+
+In order to make it more automatic, we created a loop function to allow updating different variables:
+
+```
+getUpdatedColnames <- function(varName, oldColnames) {
+  newColnames <- c()
+  for (colname_i in 1:length(oldColnames)) {
+    newColnames[colname_i] <- paste(varName,
+                                    oldColnames[colname_i],
+                                    sep="")
+  }
+  return (newColnames)
+}
+
+# update colnames
+colnames(cb.meanTemperature) <- getUpdatedColnames("cb.meanTemperature", colnames(cb.meanTemperature))
+colnames(cb.totalRainfall) <- getUpdatedColnames("cb.totalRainfall", colnames(cb.totalRainfall))
+```
 
 ### 3. Run INLA
 
+We set `ovitrap_idx` as the observed variable that is influenced by both `cb.meanTemperature` and `cb.totalRainfall`. Excluding `family` parameter would allow it to have the default value `gaussian`.
+
+```
+inla.fit <- inla(ovitrap_idx ~ cb.meanTemperature + cb.totalRainfall,
+                 data=data,
+                 control.fixed=list(correlation.matrix=T),
+                 control.compute=list(dic=T, waic=T))
+```
+
 ### 4. Run `crosspred` function
+
+
 
 ### 5. Plot the result and evaluate the performance
 
