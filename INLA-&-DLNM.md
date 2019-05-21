@@ -155,4 +155,15 @@ Output:
   <img src="/katsudon16/inla-tutorial/wiki/images/figure_dlnm_inla_contour.PNG">
 </p>
 
+But... how do we know if it's good enough?
+
+As mentioned in the [INLA tutorial page](https://github.com/katsudon16/inla-tutorial/wiki/INLA), the model selection is done by choosing the one with the lowest DIC and/or WAIC. Extracting both DIC and WAIC from the model, we get:
+
+```
+# print(inla.fit$dic$dic)
+[1] 301.7008
+# print(inla.fit$waic$waic)
+[1] 306.7092
+``` 
+
 ## Challenges
