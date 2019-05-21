@@ -46,9 +46,15 @@ Here, we will create crossbasis variables from `temperature_avg` and `total_rain
 
 ```
 # create crossbasis variables
-cb.meanTemperature <- crossbasis(data$temperature_avg, lag=8)
-cb.totalRainfall <- crossbasis(data$total_rain, lag=5)
+cb.meanTemperature <- crossbasis(data$temperature_avg, lag=8,
+                                 argvar=list(fun="ns", df=3),
+                                 arglag=list(fun="ns", knots=logknots(4, 1)))
+cb.totalRainfall <- crossbasis(data$total_rain, lag=5,
+                               argvar=list(fun="ns", df=3),
+                               arglag=list(fun="ns", knots=logknots(5, 1)))
 ```
+
+We use the natural cubic B-splines `ns` for the non-linearity of predictors and lags of both variables. Further details of selecting the basis function are described under the [Challenges](#challenges) section.
 
 Now, `crossbasis` function would generate `v1.lx` field where x = 1, 2, and so on based on the # df. If we want to use more than one crossbasis variables, however, later on `inla` function will complain that the crossbasis variables have duplicated field names. 
 
@@ -96,7 +102,31 @@ inla.fit <- inla(ovitrap_idx ~ cb.meanTemperature + cb.totalRainfall,
 
 ### 4. Run `crosspred` function
 
+`crosspred` requires both coefficients and the variance-covariance matrix of the model. For models that allow retrieving the values by running `coef(model)` and `vcov(model)`, we can just pass the model under the `model` parameter. Unfortunately, an INLA object does not have those functions so we will need to manually retrieve those values. Note that in the previous code we have `control.fixed=list(correlation.matrix=T)`, which allows us to obtain the values through `$summary.fixed$mean` and `$misc$lincomb.derived.covariance.matrix`.
 
+```
+inla.coef <- inla.fit$summary.fixed$mean
+inla.vcov <- inla.fit$misc$lincomb.derived.covariance.matrix
+```
+
+Having the coefficients and covariance matrix is not sufficient... `crosspred` requires only the **relevant** coefficients and covariance matrix values to the inputted crossbasis variable, meaning, if we put `cb.meanTemperature` as the crossbasis variable, then following the previous steps, we will have to retrieve coefficients and covariance matrix values that **include "cb.meanTemperature"** in the field names.
+
+```
+# obtaining values relevant to cb.meanTemperature
+cond <- paste("cb.meanTemperature","[[:print:]]*v[0-9]{1,2}\\.l[0-9]{1,2}",sep="")
+indvcov <- grep(cond, rownames(inla.vcov))
+indcoef <- grep(cond, rownames(inla.fit$summary.fixed))
+inla.coef <- inla.coef[indcoef]
+inla.vcov <- inla.vcov[indvcov,indvcov,drop=FALSE]
+``` 
+The code above filters out the rownames of both `inla.vcov` and `inla.fit$summary.fixed` that do not contain "cb.meanTemperature". Both `grep()` function calls return the indices of the elements in `inla.coef` and `inla.vcov` that are relevant.
+
+```
+# > indcoef
+# [1]  2  3  4  5  6  7  8  9 10
+# > indvcov
+# [1]  2  3  4  5  6  7  8  9 10
+``` 
 
 ### 5. Plot the result and evaluate the performance
 
