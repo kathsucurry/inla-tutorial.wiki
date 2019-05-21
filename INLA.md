@@ -253,6 +253,17 @@ plot(beta1_posterior, type="l",
   <img src="/katsudon16/inla-tutorial/wiki/images/plot_inla_coef.PNG" height="auto">
 </p>
 
+Done! But wait, is it the optimal model?
+
+When it comes to **model selection**, we can compare different INLA models according to their Deviance information criterion (DIC) and/or Watanabe Akaike information criterion (WAIC). In order to obtain DIC and WAIC of the model, we will need to add the parameter `control.compute=list(dic=T, waic=T)` when calling `inla` function. We can then call `$dic$dic` to obtain the DIC value and `$waic$waic` to obtain the WAIC value. For example,
+
+```
+output <- inla(formula, family="gaussian", data=iris.
+               control.compute=list(dic=T, waic=T))
+print(output$dic$dic)
+print(output$waic$waic)
+```
+
 Apart from the example above, `INLA` enables a wide range of distribution models and functionalities, so we highly encourage you to find out more! Some recommended readings include:
 - Spatial and Spatio-temporal Bayesian Models with R-INLA by M. Blangiardo and M. Cameletti <br/>
   This is the main source we used to write the tutorial. Chapter 5 in the book provides a wide variety of INLA examples applying different distributions that are suitable for the given data types.
