@@ -16,7 +16,7 @@ so the tutorial will first include the basic ideas and simple R guides for INLA 
 
 ### INLA + ...?
 - [Intro to our dataset](https://github.com/katsudon16/inla-tutorial/wiki/Our-Dataset)
-- [INLA + DLNM!](https://github.com/katsudon16/inla-tutorial/wiki/Our-Dataset)
+- [INLA + DLNM!](https://github.com/katsudon16/inla-tutorial/wiki/INLA---DLNM)
 
 The materials and examples covered in this tutorial are taken from:
 ### Books/papers
