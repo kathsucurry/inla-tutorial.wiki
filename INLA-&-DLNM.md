@@ -172,4 +172,22 @@ We will talk about the challenges of building the right model in the next sectio
 
 When it comes to model selection, we know that we can compare different Bayesian models with DIC/WAIC and select the model with the lowest DIC/WAIC value. However, there are a huge number of parameter options when developing the model...
 
-For instance, when creating a crossbasis variable, 
+For instance, when creating a crossbasis variable, there are plenty of options to choose when selecting the basis function for both `argvar` and `arglag`. We can find those choices under the `Details` section when running `?onebasis`:
+
+```
+"ns" and "bs": natural cubic B-splines or B-splines of various degree. Performed through a call to functions ns or bs from package splines. Arguments passed through ... may include df, knots, intercept, and Boundary.knots.
+
+"ps" and "cr": penalized splines with different parameterizations and penalties. Performed through a call to functions ps or cr. Arguments passed through ... may include df, knots, degree, intercept, fx, S, and diff.
+
+"poly": polynomials functions. Performed through a call to the internal function poly (be aware that this is different from poly in the package stats). Arguments passed through ... may include degree, scale and intercept.
+
+"strata": indicator variables defining strata. Performed through a call to the function strata. Arguments passed through ... may include df, breaks, ref and intercept.
+
+"thr": high, low or double linear threshold functions. Performed through a call to the function thr. Arguments passed through ... may include thr.value, side and intercept.
+
+"integer": indicator variables for each integer value. Performed through a call to the internal function integer (be aware that this is different from the function integer in the package base). Arguments passed through ... may include intercept.
+
+"lin": linear functions. Performed through a call to the internal function lin. Arguments passed through ... may include intercept.
+```
+
+Furthermore, we also need to select a suitable maximum lag. Choosing the right parameters definitely would require a deeper understanding of both the data and the functions. We can also rely on regression diagnostics, such as analyzing the residuals.
