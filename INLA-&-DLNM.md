@@ -166,4 +166,10 @@ As mentioned in the [INLA tutorial page](https://github.com/katsudon16/inla-tuto
 [1] 306.7092
 ``` 
 
+We will talk about the challenges of building the right model in the next section!
+
 ## Challenges
+
+When it comes to model selection, we know that we can compare different Bayesian models with DIC/WAIC and select the model with the lowest DIC/WAIC value. However, there are a huge number of parameter options when developing the model...
+
+For instance, when creating a crossbasis variable, 
