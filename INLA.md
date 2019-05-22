@@ -258,10 +258,19 @@ Done! But wait, is it the optimal model?
 When it comes to **model selection**, we can compare different INLA models according to their Deviance information criterion (DIC) and/or Watanabe Akaike information criterion (WAIC). In order to obtain DIC and WAIC of the model, we will need to add the parameter `control.compute=list(dic=T, waic=T)` when calling `inla` function. We can then call `$dic$dic` to obtain the DIC value and `$waic$waic` to obtain the WAIC value. For example,
 
 ```
-output <- inla(formula, family="gaussian", data=iris.
+output <- inla(formula, family="gaussian", data=iris,
                control.compute=list(dic=T, waic=T))
 print(output$dic$dic)
 print(output$waic$waic)
+```
+
+Output:
+
+```
+# > print(output$dic$dic)
+# [1] 208.499
+# > print(output$waic$waic)
+# [1] 208.9364
 ```
 
 Apart from the example above, `INLA` enables a wide range of distribution models and functionalities, so we highly encourage you to find out more! Some recommended readings include:
