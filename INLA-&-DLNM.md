@@ -1,4 +1,4 @@
-Code file: [src/tutorial/ovitrap_inla_dlnm.R](https://github.com/katsudon16/inla-tutorial/blob/master/src/tutorial/ovitrap_inla_dlnm.R)
+Code file: [`src/tutorial/ovitrap_inla_dlnm.R`](https://github.com/katsudon16/inla-tutorial/blob/master/src/tutorial/ovitrap_inla_dlnm.R)
 
 How can we use the Bayesian approach, specifically INLA, when fitting a DLNM? This page will discuss how we can incorporate INLA in DLNM functions using our [ovitrap dataset](https://github.com/katsudon16/inla-tutorial/wiki/Our-Dataset) and its existing challenges.
 
