@@ -1,3 +1,5 @@
+Code file: [`src/tutorial/example_arima.R`](https://github.com/katsudon16/inla-tutorial/blob/master/src/tutorial/example_arima.R)
+
 # ARIMA, a Japanese restaurant?
 
 Nope! The ARIMA we will be talking about is a type of statistical model for *time series* data and is short for **Autoregressive Integrated Moving Average**. *A Japanese restaurant with that name does exist in Hong Kong, though~*
