@@ -1,4 +1,4 @@
-Code file: [src/tutorial/example_dlnm.R](https://github.com/katsudon16/inla-tutorial/blob/master/src/tutorial/example_dlnm.R)
+Code file: [`src/tutorial/example_dlnm.R`](https://github.com/katsudon16/inla-tutorial/blob/master/src/tutorial/example_dlnm.R)
 
 # Why not Distributed Lag Model (DLM)?
 
