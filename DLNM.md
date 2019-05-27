@@ -1,3 +1,5 @@
+Code file: [src/tutorial/example_dlnm.R](https://github.com/katsudon16/inla-tutorial/blob/master/src/tutorial/example_dlnm.R)
+
 # Why not Distributed Lag Model (DLM)?
 
 The consequences of **one event** may result in changes that last in **a period of time**, i.e., the effect is _distributed_ over future time periods. Turning it around, we can say that an outcome `y_t` is affected by values of exposures `x_t`, `x_{t-1}`, ..., `x_{t-T}` where `T` denotes _the maximum lags_.
