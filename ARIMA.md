@@ -71,7 +71,7 @@ In general, the equation for `ARIMA(p,d,q)` looks like:
 
 ## Let's code!
 
-The tutorial code below follows the tutorial written by [Ruslana Dalinina](https://www.datascience.com/blog/introduction-to-forecasting-with-arima-in-r-learn-data-science-tutorials). We will be using the same [daily bicycles checkouts data from a bike-sharing service](https://archive.ics.uci.edu/ml/datasets/Bike+Sharing+Dataset) dataset.
+The tutorial code below follows the tutorial written by [Ruslana Dalinina](https://www.datascience.com/blog/introduction-to-forecasting-with-arima-in-r-learn-data-science-tutorials). We will be using the same [daily bicycles checkouts data from a bike-sharing service](https://archive.ics.uci.edu/ml/datasets/Bike+Sharing+Dataset) dataset, particularly the `day.csv` file stored as `dataset_bike_day.csv` in [dat folder](https://github.com/katsudon16/inla-tutorial/blob/master/dat/dataset_bike_day.csv).
 
 There are several steps we need to go through when fitting an ARIMA model:
 1. [Loading all required libraries and data](#1-loading-all-required-libraries-and-data)
@@ -87,7 +87,7 @@ library("ggplot2")
 library("forecast")
 library("tseries")
 
-daily_data = read.csv("day.csv", header=T, stringsAsFactors=F)
+daily_data = read.csv("dataset_bike_day.csv", header=T, stringsAsFactors=F)
 ```
 
 ### 2. How do my data look like?
