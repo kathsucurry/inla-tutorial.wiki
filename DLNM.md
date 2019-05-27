@@ -201,7 +201,7 @@ Output (some lines are cut):
 Expressing the predicted effect of each predictor in DLNM is not as straightforward as in DLM due to its complexity. Luckily, `dlnm` package provides `crosspred` function where we can compute the predicted effects of each exposure. 
 
 ```
-pred.temp <− crosspred(cb.temp, glm.fit, by=2)
+pred.temp <- crosspred(cb.temp, glm.fit, by=2)
 plot(pred.temp, ylab="Temperature", zlab="RR")
 ```
 
