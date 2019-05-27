@@ -1,4 +1,4 @@
-Code file: [/src/tutorial/example_inla.R](https://github.com/katsudon16/inla-tutorial/blob/master/src/tutorial/example_inla.R)
+Code file: [`/src/tutorial/example_inla.R`](https://github.com/katsudon16/inla-tutorial/blob/master/src/tutorial/example_inla.R)
 
 This page will be divided into 4 sections:
 1. [Spatial and spatiotemporal statistics: why Bayesian and INLA?](#spatial-and-spatiotemporal-statistics-why-bayesian-and-inla)
