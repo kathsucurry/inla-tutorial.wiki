@@ -9,6 +9,7 @@ so the tutorial will first include the basic ideas and simple R guides for INLA 
 
 ### The Integrated Nested Laplace Approximations (INLA)
 - [Never heard of **INLA** before...](https://github.com/katsudon16/inla-tutorial/wiki/INLA)
+- [Defining our prior](https://github.com/katsudon16/inla-tutorial/wiki/Defining-Our-Prior)
 
 ### Frameworks
 - [**ARIMA**, a Japanese restaurant?](https://github.com/katsudon16/inla-tutorial/wiki/ARIMA)
