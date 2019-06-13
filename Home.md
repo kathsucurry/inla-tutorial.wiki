@@ -22,6 +22,7 @@ so the tutorial will first include the basic ideas and simple R guides for INLA 
 The materials and examples covered in this tutorial are taken from:
 ### Books/papers
 - Blangiardo, M., & Cameletti, M. (2015). Spatial and spatio-temporal Bayesian models with R-INLA. John Wiley & Sons.
+- Faraway, J. J., Wang, X., & Ryan, Y. Y. (2018). Bayesian Regression Modeling with INLA. Chapman and Hall/CRC.
 - Gasparrini, A. (2011). Distributed lag linear and non-linear models in R: the package dlnm. Journal of statistical software, 43(8), 1.
 - Hill, R. C., Griffiths, W. E., Judge, G. G., & Reiman, M. A. (2001). Undergraduate econometrics (Vol. 4). New York: Wiley.
 
