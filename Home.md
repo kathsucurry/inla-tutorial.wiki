@@ -2,7 +2,7 @@ Welcome to the inla-tutorial wiki!
 
 Our final goal is to apply the Integrated Nested Laplace Approximations (INLA) in different frameworks:
 - Autoregressive Integrated Moving Average (ARIMA),
-- Hierarchical models, and
+- Mixed models, and
 - Distributed Lag Non-linear Model (DLNM),
 
 so the tutorial will first include the basic ideas and simple R guides for INLA and each framework, then a final R tutorial for applying INLA in different frameworks using our Hong Kong ovitrap and climate data. You can also find the code in `src/tutorial` folder (coming soon!). Have fun and happy learning!
@@ -18,7 +18,7 @@ so the tutorial will first include the basic ideas and simple R guides for INLA 
 ### INLA + ...?
 - [Intro to our dataset](https://github.com/katsudon16/inla-tutorial/wiki/Our-Dataset)
 - [INLA & DLNM](https://github.com/katsudon16/inla-tutorial/wiki/INLA-&-DLNM)
-- [INLA & Hierarchical Model](https://github.com/katsudon16/inla-tutorial/wiki/INLA-&-Hierarchical-Model)
+- [INLA & Mixed Models](https://github.com/katsudon16/inla-tutorial/wiki/INLA-&-Mixed-Models)
 
 The materials and examples covered in this tutorial are taken from:
 ### Books/papers
