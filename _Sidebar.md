@@ -8,4 +8,6 @@
 * INLA + ...?
   - [Intro to our dataset](https://github.com/katsudon16/inla-tutorial/wiki/Our-Dataset)
   - [INLA & DLNM](https://github.com/katsudon16/inla-tutorial/wiki/INLA-&-DLNM)
+  - [INLA & Hierarchical Model](https://github.com/katsudon16/inla-tutorial/wiki/INLA-&-Hierarchical-Model)
+
   
