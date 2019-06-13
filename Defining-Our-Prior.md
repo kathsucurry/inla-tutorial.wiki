@@ -32,7 +32,10 @@ Output:
 # temp         0.6428622 0.02391844  0.5959004  0.6428615  0.6897852  0.6428622 1.466647e-08
 ```
 
-In the example above, we did not add any specification related to the prior in the `inla()` function. But what does it imply? If we don't define the prior when calling `inla()` function, by default, a **vague** prior will be assumed, which is used to approximate a **noninformative** prior which contains minimal information.
+In the example above, we did not add any specification related to the prior in the `inla()` function. But what does it imply? If we don't define the prior when calling `inla()` function, by default, a **vague** prior will be assumed, which is used to approximate a **noninformative** prior which contains minimal information. Having a closer look at the vague prior, we get:
+- The prior for the **intercept** ~ N(0, ~), which implies that the intercept is equally likely to be anything
+- The **fixed-effect parameters** have prior distribution N(0, 1000)
+- The prior for the **error variance** (`(σ_e)^2`) and the **random-effect variance** are defined in terms of logged precision that follows log-gamma distribution `Gamma(a,b)` with mean `a/b` and variance `a/(b^2)`; the values for the default prior are `a` = 1 and `b` = 10^-5
 
 *Wait, what is a noninformative prior?*
 
@@ -70,17 +73,32 @@ Notice that the temperature coefficient and the intercept are highly similar to 
 
 ## How to define our prior distributions?
 
-Let's say we want to specify `temp` ~ Normal(0, 1) and the intercept ~ Normal(0, 1000), then we can pass the information through the `control.fixed` parameter in `inla()`:
+Let's say we want to specify `temp` ~ Normal(0, 1) and the intercept ~ Normal(0, 10000), then we can pass the information through the `control.fixed` parameter in `inla()`:
 
 ```
 mod_linear_updated <- inla(formula, family="gaussian", data=chicagoNMMAPS,
-                           control.fixed=list(mean=0, prec=1, mean.intercept=0, prec.intercept=0.001))
+                           control.fixed=list(mean=0, prec=1, mean.intercept=0, prec.intercept=0.0001))
+mod_linear_updated $summary.fixed
+```
+
+Output:
+```
+#                   mean        sd 0.025quant   0.5quant 0.975quant       mode          kld
+# (Intercept) 27.2605399 0.3535237 26.5664261 27.2605292  27.954076 27.2605378 2.185396e-10
+# temp         0.6425103 0.0239145  0.5955558  0.6425097   0.689425  0.6425105 2.183419e-10
+```
+
+If we'd like to specify the prior for the error variance, for instance, we'd like to have the standard Normal(0,1) prior on the logarithm of the error (precision), then we can pass the specifications through the `control.family` parameter:
+
+```
+mod_linear_updated <- inla(formula, family="gaussian", data=chicagoNMMAPS,
+                           control.family=list(hyper=list(prec=list(prior="gaussian", param=c(0,1)))))
 mod_linear_updated $summary.fixed
 ```
 
 Output:
 ```
 #                   mean         sd 0.025quant   0.5quant 0.975quant       mode          kld
-# (Intercept) 27.2574748 0.35352080 26.5633646 27.2574648 27.9510044 27.2574747 5.855810e-10
-# temp         0.6426517 0.02391504  0.5956963  0.6426511  0.6895676  0.6426518 5.857886e-10
+# (Intercept) 27.2571729 0.35322874 26.5636366 27.2571628 27.9501294 27.2571727 6.079614e-10
+# temp         0.6428619 0.02389811  0.5959399  0.6428613  0.6897447  0.6428619 6.080497e-10
 ```
