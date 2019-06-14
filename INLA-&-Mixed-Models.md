@@ -14,7 +14,7 @@ Fitting regression models separately, unfortunately, won't help us see the corre
 
 This is where the **mixed model** comes into the picture! It allows us to take into account area-specific factors (the unique factors each area has) as the *random effects* and the main factors we want to look at as the *fixed effects*.
 
-*... Still don't get it :( * 
+*... Still don't get it :(* 
 
 No worries! This [tutorial](http://www.bodowinter.com/tutorial/bw_LME_tutorial.pdf) provides an easy-to-follow introduction to mixed-effect models 💯 
 
