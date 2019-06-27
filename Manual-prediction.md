@@ -129,5 +129,5 @@ lines(predicted, col="blue")
 Output:
 
 <p align="center">
-  <img src="/katsudon16/dengue-forecast-hk/wiki/images/prediction_dlnm_inla.PNG">
+  <img src="/katsudon16/inla-tutorial/wiki/images/prediction_dlnm_inla.PNG">
 </p>
