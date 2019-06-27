@@ -142,10 +142,10 @@ pred.meanTemperature <- crosspred(cb.meanTemperature, at=10:30, bylag=0.2,
 Plotting the `crosspred` result, we will get:
 
 ```
-plot(pred.meanTemperature, xlab="Temperature", zlab="RR", ylab="Lag")
+plot(pred.meanTemperature, xlab="Temperature", zlab="Ovitrap Index", ylab="Lag")
 plot(pred.meanTemperature, "contour",
      plot.title = title(xlab="Temperature", ylab="Lag", main="Contour Graph"),
-     key.title=title("RR"))
+     key.title=title("OI"))
 ```
 
 Output:
