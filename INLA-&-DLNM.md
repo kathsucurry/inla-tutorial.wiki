@@ -163,9 +163,9 @@ As mentioned in the [INLA tutorial page](https://github.com/katsudon16/inla-tuto
 
 ```
 # print(inla.fit$dic$dic)
-[1] 301.7008
+[1] 569.7731
 # print(inla.fit$waic$waic)
-[1] 306.7092
+[1] 571.417
 ``` 
 
 We will talk about the challenges of building the right model in the next section!
