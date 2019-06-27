@@ -1,0 +1,1 @@
+Code file: [`src/tutorial/ovitrap_inla_dlnm_prediction.R`](https://github.com/katsudon16/inla-tutorial/blob/master/src/tutorial/ovitrap_inla_dlnm_prediction.R)
