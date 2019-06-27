@@ -8,6 +8,7 @@
 * INLA + ...?
   - [Intro to our dataset](https://github.com/katsudon16/inla-tutorial/wiki/Our-Dataset)
   - [INLA & DLNM](https://github.com/katsudon16/inla-tutorial/wiki/INLA-&-DLNM)
+    - [Manual prediction](https://github.com/katsudon16/inla-tutorial/wiki/Manual-prediction)
   - [INLA & Mixed Models](https://github.com/katsudon16/inla-tutorial/wiki/INLA-&-Mixed-Models)
 
   
