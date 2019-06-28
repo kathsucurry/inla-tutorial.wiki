@@ -30,4 +30,8 @@ formula <- y ~ 1 + x + f(u, model="iid")
 
 Then, we can just run `inla` like usual by passing the `formula` we just defined!
 
-A code example can be found in the file [`src/tutorial/ovitrap_inla_dlnm_hierarchical`](https://github.com/katsudon16/inla-tutorial/blob/master/src/tutorial/ovitrap_inla_dlnm_hierarchical.R) where the hierarchical structure is added to the DLNM+INLA example.
+A short code example can be found in the file [`src/tutorial/ovitrap_inla_dlnm_hierarchical`](https://github.com/katsudon16/inla-tutorial/blob/master/src/tutorial/ovitrap_inla_dlnm_hierarchical.R) where the hierarchical structure is added to the DLNM+INLA example. Notice the formula:
+
+```
+ovitrap_idx ~ cb.meanTemperature + cb.totalRainfall + f(area, model="iid")
+```
