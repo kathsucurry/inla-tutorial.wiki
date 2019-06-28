@@ -35,3 +35,9 @@ A short code example can be found in the file [`src/tutorial/ovitrap_inla_dlnm_h
 ```
 ovitrap_idx ~ cb.meanTemperature + cb.totalRainfall + f(area, model="iid")
 ```
+
+The posterior distribution of the random effects can also be obtained using `$marginals.random$area`. For instance, obtaining the posterior distribution for the first area:
+
+```
+inla.fit$marginals.random$area$index.1
+```
