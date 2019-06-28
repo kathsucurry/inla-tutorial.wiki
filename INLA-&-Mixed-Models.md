@@ -28,4 +28,6 @@ But how do we implement it using the Bayesian approach? Let `u` denote the rando
 formula <- y ~ 1 + x + f(u, model="iid")
 ```
 
-Then, we can just run inla like usual by passing the `formula` we just defined!
+Then, we can just run `inla` like usual by passing the `formula` we just defined!
+
+A code example can be found in the file [`src/tutorial/ovitrap_inla_dlnm_hierarchical`](https://github.com/katsudon16/inla-tutorial/blob/master/src/tutorial/ovitrap_inla_dlnm_hierarchical.R) where the hierarchical structure is added to the DLNM+INLA example.
