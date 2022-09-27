@@ -1,8 +1,8 @@
 Code file: [`src/tutorial/example_arima.R`](https://github.com/katsudon16/inla-tutorial/blob/master/src/tutorial/example_arima.R)
 
-# ARIMA, a Japanese restaurant?
+# ARIMA, *the* Japanese restaurant in Hong Kong?
 
-Nope! The ARIMA we will be talking about is a type of statistical model for *time series* data and is short for **Autoregressive Integrated Moving Average**. *A Japanese restaurant with that name does exist in Hong Kong, though~*
+Nope! The ARIMA we will be talking about is a type of statistical model for *time series* data and is short for **Autoregressive Integrated Moving Average**. *The Japanese restaurant in Hong Kong with that name is located in Admiralty, btw~*
 
 In this tutorial, we will be discussing [the key components in ARIMA](#key-components) and how we can [run ARIMA in R](#lets-code). So let's dive in!
 
