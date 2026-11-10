@@ -12,7 +12,7 @@ so the tutorial will first include the basic ideas and simple R guides for INLA 
 - [Defining our prior](https://github.com/katsudon16/inla-tutorial/wiki/Defining-Our-Prior)
 
 ### Frameworks
-- [**ARIMA**, a Japanese restaurant?](https://github.com/katsudon16/inla-tutorial/wiki/ARIMA)
+- [**ARIMA**, *the* Japanese restaurant in Hong Kong?](https://github.com/katsudon16/inla-tutorial/wiki/ARIMA)
 - [How does **DLNM** work?](https://github.com/katsudon16/inla-tutorial/wiki/DLNM)
 
 ### INLA + ...?
